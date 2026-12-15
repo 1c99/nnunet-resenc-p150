@@ -1,0 +1,15 @@
+# 2026-12-10T23:18:51+09:00 attempt 1: python code/scripts/bench.py --variant isles2022 --images ~/data/nnunet-resenc-p150/raw/ISLES-2022/ISLES-2022/sub-strokecase0001/ses-0001/dwi/sub-strokecase0001_ses-0001_adc.nii.gz ~/data/nnunet-resenc-p150/raw/ISLES-2022/ISLES-2022/sub-strokecase0001/ses-0001/dwi/sub-strokecase0001_ses-0001_dwi.nii.gz --profile accurate --tile-iters 20 --iters 5 --out ~/runs/out/speed/isles2022.strokecase0001.accurate.device_io.json
+Loading weights: isles2022 (Hugging Face Hub)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: isles2022
+Warmup complete
+tile_device_ms   p50       60.4 ms  p99       60.6 ms
+tile_call_ms     p50       65.8 ms  p99       66.1 ms
+volume prepare   p50       17.5 ms  p99       17.6 ms
+volume read      p50        5.2 ms  p99        5.5 ms
+volume preprocess p50       13.5 ms  p99       13.8 ms
+volume network   p50       67.3 ms  p99       67.4 ms
+volume export    p50       22.5 ms  p99       22.7 ms
+volume call      p50      127.5 ms  p99      128.4 ms
+EXIT 0 attempt 1

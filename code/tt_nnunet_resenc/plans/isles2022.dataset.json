@@ -1,0 +1,21 @@
+{
+    "channel_names": {
+        "0": "ADC",
+        "1": "DWI"
+    },
+    "labels": {
+        "background": 0,
+        "lesion": 1
+    },
+    "numTraining": 250,
+    "file_ending": ".nii.gz",
+    "name": "Dataset059_ISLES2022",
+    "description": "Multi-center brain MRI of ischemic stroke patients from the ISLES 2022 challenge training set (250 cases, three stroke centers, 1.5T and 3T) with expert segmentation of the stroke lesion. Channels are the ADC map and DWI (b=1000) in native space; the FLAIR of the release was not used because it is on a different image grid.",
+    "license": "CC-BY-4.0",
+    "reference": [
+        "https://zenodo.org/records/7153326"
+    ],
+    "citation": [
+        "Hernandez Petzsche MR, de la Rosa E, Hanning U, Wiest R, Valenzuela W, Reyes M, Meyer M, Liew SL, Kofler F, Ezhov I, et al. (2022). ISLES 2022: A multi-center magnetic resonance imaging stroke lesion segmentation dataset. Scientific Data 9, 762. https://doi.org/10.1038/s41597-022-01875-5"
+    ]
+}

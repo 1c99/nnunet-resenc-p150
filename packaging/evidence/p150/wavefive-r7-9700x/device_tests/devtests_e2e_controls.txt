@@ -1,0 +1,4 @@
+# 2026-12-10T23:03:14+09:00 attempt 1: python -m pytest -q -p no:cacheprovider code/tt_nnunet_resenc/tests/test_e2e_device.py
+.....                                                                    [100%]
+5 passed in 31.61s
+EXIT 0 attempt 1

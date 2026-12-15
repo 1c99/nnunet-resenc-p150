@@ -1,0 +1,794 @@
+{
+ "board": "p150a",
+ "tt_metal": "18b718f8 (v0.81.0-rc1)",
+ "results": [
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.accurate.kernel_flip.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.accurate.kernel_flip_all.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip_all"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.accurate.tile_offset.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "tile_offset"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.gate.fast.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.heldout.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "heldout",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.heldout.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "heldout",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/isles2022.heldout.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "split": "heldout",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.kernel_flip.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.kernel_flip_all.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip_all"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.tile_offset.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "tile_offset"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.accurate.trace.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.fast.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.gate.fast.trace.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.heldout.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "heldout",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.heldout.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "heldout",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.heldout.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "heldout",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.heldout.fast.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "heldout",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.sample.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "sample",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.sample.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "sample",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.sample.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "sample",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/msd-spleen.sample.fast.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "split": "sample",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.gate.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "gate",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.gate.accurate.kernel_flip.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.gate.accurate.kernel_flip_all.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "kernel_flip_all"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.gate.accurate.tile_offset.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "gate",
+    "profile": "accurate",
+    "control": "tile_offset"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.gate.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "gate",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.heldout.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "heldout",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/e2e/spider.heldout.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "split": "heldout",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/goldens_check.json",
+   "device": null,
+   "what": {}
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/quickstart/quickstart.json",
+   "device": null,
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.sample.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.spleen_17.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/accurate.smoke.json",
+   "device": null,
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.sample.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.spleen_17.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/server/fast.smoke.json",
+   "device": null,
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/isles2022.strokecase0001.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "isles2022",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.trace.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "profile": "fast"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/speed/spider.SPIDER_1_t2.accurate.device_io.json",
+   "device": {
+    "backend": "tt",
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10",
+    "l1_small_size": 32768,
+    "open": true
+   },
+   "what": {
+    "variant": "spider",
+    "profile": "accurate"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/stage_pcc/isles2022.sub-strokecase0001.json",
+   "device": {
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10"
+   },
+   "what": {
+    "variant": "isles2022",
+    "case": "sub-strokecase0001"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/stage_pcc/msd-spleen.spleen_17.json",
+   "device": {
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10"
+   },
+   "what": {
+    "variant": "msd-spleen",
+    "case": "spleen_17"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/stage_pcc/spider.SPIDER_1_t2.json",
+   "device": {
+    "device_id": 0,
+    "dispatch": "worker",
+    "grid": "11x10"
+   },
+   "what": {
+    "variant": "spider",
+    "case": "SPIDER_1_t2"
+   }
+  },
+  {
+   "file": "packaging/evidence/p150/wavefive-r7-9700x/trace_equal.json",
+   "device": null,
+   "what": {}
+  }
+ ]
+}

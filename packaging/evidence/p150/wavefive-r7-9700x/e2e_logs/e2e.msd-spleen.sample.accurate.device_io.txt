@@ -1,0 +1,10 @@
+# 2026-12-10T22:16:05+09:00 attempt 1: python code/scripts/e2e.py --variant msd-spleen --split sample --profile accurate
+Loading weights: msd-spleen (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: msd-spleen
+Warmup complete
+{"id": "msd_spleen_10_crop", "voxel_label_agreement": 0.9999898337917369, "dice_vs_fp32_mean": 0.9998955435061297, "dice_vs_fp32_min": 0.9998955435061297, "n_tiles": 2}
+worst {"voxel_label_agreement": 0.9999898337917369, "dice_vs_fp32": 0.9998955435061297} fails_thresholds {} fails_gates {}
+wrote packaging/evidence/p150/e2e/msd-spleen.sample.accurate.device_io.json
+EXIT 0 attempt 1

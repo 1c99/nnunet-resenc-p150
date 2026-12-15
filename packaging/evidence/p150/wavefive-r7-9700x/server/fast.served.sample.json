@@ -1,0 +1,91 @@
+{
+ "variant": "msd-spleen",
+ "images": [
+  "msd_spleen_10_crop.nii.gz"
+ ],
+ "backend": "tt",
+ "profile": "fast",
+ "device": {
+  "backend": "tt",
+  "device_id": 0,
+  "dispatch": "worker",
+  "grid": "11x10",
+  "l1_small_size": 32768,
+  "open": true
+ },
+ "n_tiles": 2,
+ "network_input_shape": [
+  81,
+  251,
+  251
+ ],
+ "request_bytes": 1798523,
+ "client_rtt_ms": {
+  "p50": 1725.775,
+  "p99": 1742.722,
+  "mean": 1727.111,
+  "n": 5
+ },
+ "server_timing_ms": {
+  "prepare": {
+   "p50": 0.001,
+   "p99": 0.001,
+   "mean": 0.001,
+   "n": 5
+  },
+  "read": {
+   "p50": 2.254,
+   "p99": 2.259,
+   "mean": 2.238,
+   "n": 5
+  },
+  "preprocess": {
+   "p50": 300.295,
+   "p99": 305.015,
+   "mean": 300.63,
+   "n": 5
+  },
+  "network": {
+   "p50": 1189.566,
+   "p99": 1191.747,
+   "mean": 1189.459,
+   "n": 5
+  },
+  "export": {
+   "p50": 211.891,
+   "p99": 233.405,
+   "mean": 214.777,
+   "n": 5
+  },
+  "call": {
+   "p50": 1709.009,
+   "p99": 1726.941,
+   "mean": 1710.756,
+   "n": 5
+  },
+  "decode": {
+   "p50": 8.445,
+   "p99": 9.127,
+   "mean": 8.567,
+   "n": 5
+  },
+  "lock_wait": {
+   "p50": 0.001,
+   "p99": 0.001,
+   "mean": 0.001,
+   "n": 5
+  },
+  "model_call": {
+   "p50": 1709.025,
+   "p99": 1726.958,
+   "mean": 1710.773,
+   "n": 5
+  },
+  "total": {
+   "p50": 1722.821,
+   "p99": 1739.947,
+   "mean": 1724.317,
+   "n": 5
+  }
+ }
+}

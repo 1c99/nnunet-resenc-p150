@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): three public nnU-Net v2 ResEnc checkpoints (MIC-DKFZ) on one
+# Tenstorrent Blackhole p150. Default variant: msd-spleen.
+#
+# Run every tt-model command from this directory: source.tt_metal and extra_code[].root resolve against the process
+# CWD; --out must point outside this directory.
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+#   tt-model package --container tt-model.yaml --out <build dir>
+#   bash code/scripts/container_smoke.sh <build dir>/nnunet-resenc-p150 [port] --profile <fast|accurate>
+#   tt-model push <build dir>/nnunet-resenc-p150 --publish
+schema: "5.1"
+
+repo: "1c99/nnunet-resenc-p150"
+name: "nnunet-resenc-p150"
+
+# A pointer, never baked into the image: the default variant's Hub repo at a pinned commit, exactly the three files
+# the app reads. The other variants (spider, isles2022) are fetched from their own MIC-DKFZ repos at the commits
+# pinned in code/tt_nnunet_resenc/variants.json on their first request; every file is sha256-checked against it.
+weights:
+  repo: "MIC-DKFZ/nnUNet_msd-spleen"
+  revision: "56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e"
+  allow_patterns:
+    - "Dataset009_Spleen/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres/plans.json"
+    - "Dataset009_Spleen/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres/dataset.json"
+    - "Dataset009_Spleen/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres/fold_all/checkpoint_final.safetensors"
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # Schema minimum: the port imports nothing from tt-metal's models/.
+  code:
+    - models/common/lightweightmodule.py
+  # Copied over /opt/tt-metal in the image. Never list a file that tt-metal's root also has (pyproject.toml,
+  # setup.py, README.md); the pip project is the repo-root pyproject.toml.
+  extra_code:
+    - root: code
+      paths: [tt_nnunet_resenc, scripts, PYTHON.md]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_nnunet_resenc.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the pinned torch. numpy stays < 2 (ttnn).
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+    - "SimpleITK>=2.3"
+    - "nnunetv2==2.8.1"
+    - "dynamic-network-architectures==0.4.4"
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+    TT_DISPATCH_CORE_TYPE: "worker"
+    NNUNET_RESENC_BACKEND: "tt"
+    NNUNET_RESENC_VARIANT: "msd-spleen"
+    NNUNET_RESENC_PRELOAD: "msd-spleen"
+    NNUNET_RESENC_WARMUP: "1"
+    NNUNET_RESENC_FUSED_NORM: "1"
+    NNUNET_RESENC_TILE_IO: "device"
+    NNUNET_RESENC_TRACE: "0"
+
+serve_profiles:
+  - name: fast
+    description: "bf16 activations and conv3d weights, HiFi2 matmuls, fused InstanceNorm with fp32 statistics and bf16 scale and shift, fp32 accumulation"
+    env: {NNUNET_RESENC_PROFILE: fast}
+  - name: accurate
+    description: "bf16 activations and conv3d weights, HiFi4 matmuls, fused InstanceNorm with fp32 statistics, scale and shift, fp32 accumulation"
+    env: {NNUNET_RESENC_PROFILE: accurate}
+default_profile: accurate
+
+# Run inside the finished image as uid 1000: no device, no weights.
+verify:
+  - "import tt_nnunet_resenc.server.app as a; assert a.app"
+  - "from tt_nnunet_resenc.server.app import parse_mesh_shape as p; assert p('1x1') == p('(1, 1)') == p('1,1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import huggingface_hub, safetensors, SimpleITK, nnunetv2, dynamic_network_architectures, fastapi, uvicorn"
+  - "from tt_nnunet_resenc.api import NnUNetResEnc; assert NnUNetResEnc.DEFAULT_REVISION == '56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e'"
+  - "from tt_nnunet_resenc.variants import load_registry; r = load_registry(); assert r.default == 'msd-spleen' and sorted(r.variants) == ['isles2022', 'msd-spleen', 'spider'] and all(len(s) == 64 for v in r.variants.values() for s in v.files.values())"
+  - "from tt_nnunet_resenc.tt.profiles import PROFILES, DEFAULT_PROFILE; assert set(PROFILES) == {'fast', 'accurate'} and DEFAULT_PROFILE == 'accurate'"
+  - "import ttnn; assert hasattr(ttnn, 'DispatchCoreConfig') and hasattr(ttnn.experimental, 'conv3d')"
+
+card:
+  attribution: >-
+    Derived from the nnU-Net v2 Hub checkpoints of the German Cancer Research Center (DKFZ), Division of Medical Image
+    Computing: [MIC-DKFZ/nnUNet_msd-spleen](https://huggingface.co/MIC-DKFZ/nnUNet_msd-spleen),
+    [MIC-DKFZ/nnUNet_spider](https://huggingface.co/MIC-DKFZ/nnUNet_spider) and
+    [MIC-DKFZ/nnUNet_isles2022](https://huggingface.co/MIC-DKFZ/nnUNet_isles2022), unmodified weights. Papers:
+    Isensee et al., "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+    Nature Methods 2021, [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z); Isensee et al.,
+    "nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation", MICCAI 2024,
+    [arXiv:2404.09556](https://arxiv.org/abs/2404.09556) (the Residual Encoder presets). See the original model cards
+    for training data and cross-validation results.
+  description: >-
+    nnU-Net v2 Residual Encoder (ResEnc) 3D segmentation networks from three public checkpoints, chosen per request:
+    `msd-spleen` (default; ResEnc L, spleen in CT, Medical Segmentation Decathlon Task09), `spider` (ResEnc L, lumbar
+    spine MR: 9 vertebrae, 9 intervertebral discs and the spinal canal, SPIDER) and `isles2022` (ResEnc M, ischemic
+    stroke lesion from ADC and DWI MR, ISLES 2022). Each is a 3d_fullres U-Net with a residual encoder (7 stages, 32 to
+    320 channels, 1/3/4/6/6/6/6 BasicBlockD blocks for L; 5 stages and 1/3/4/6/6 blocks for M), InstanceNorm and
+    LeakyReLU, built from the checkpoint's own `plans.json`; tiles are 80 x 256 x 256 (`msd-spleen`), 80 x 256 x 320
+    (`spider`) and 80 x 96 x 80 (`isles2022`) voxels. In go one 3D NIfTI per input channel; out comes a uint8 label
+    map in the geometry of the input, as a NIfTI file, with per-class voxel counts. Reading, cropping, normalization,
+    resampling, the sliding window with Gaussian blending and the export are nnU-Net v2's own functions (2.8.1, test-time
+    mirroring off, fold_all); every network tile runs on the device.
+  intended_use: >-
+    Research on 3D medical image segmentation with public nnU-Net checkpoints on Tenstorrent hardware: batch
+    processing of research datasets, comparison with the upstream CPU or GPU implementation, and prototyping. Not
+    for clinical use.
+  quickstart: |
+    Send the sample CT shipped in this repo (a crop of a Medical Segmentation Decathlon spleen CT, CC-BY-SA-4.0) to `/predict` on the server port (20000 by default):
+
+    ```bash
+    curl -sLO https://huggingface.co/1c99/nnunet-resenc-p150/resolve/main/code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz
+    printf '{"images": [{"format": "nifti", "data": "%s"}]}' "$(base64 -w0 msd_spleen_10_crop.nii.gz)" > req.json
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json > out.json
+    python3 -c "import json, base64; d = json.load(open('out.json')); open('seg.nii.gz', 'wb').write(base64.b64decode(d['segmentation']['data'])); print(d['voxel_counts'])"
+    ```
+
+    `code/tt_nnunet_resenc/server/client.py` in this repo (standard library only) builds the same request from one
+    `.nii` or `.nii.gz` file per channel, picks a variant (`--variant spider`, `--variant isles2022`) and saves the
+    returned label map.
+  usage: |
+    `POST /predict` takes one 3D case (one NIfTI per channel) as JSON and returns its label map. `GET /health` and
+    `GET /info` report the server state, the precision profile and the variants with their channels; `GET /v1/models`
+    is a stub.
+
+    | request field | meaning |
+    | --- | --- |
+    | `images` | 1 to 4 `{"format": "nifti", "data": "<base64 of a .nii or .nii.gz file>"}`, one per channel in the variant's order: `msd-spleen` CT (HU); `spider` sagittal lumbar spine MR (T1, T2 or T2-SPACE); `isles2022` ADC, then DWI. All channels on one grid; voxel spacing 0.05 to 50 mm; at most 512 x 512 x 2048 voxels as sent (`NNUNET_RESENC_MAX_INPUT_VOXELS`) and 512 x 512 x 512 after resampling to the variant's network spacing (`NNUNET_RESENC_MAX_VOXELS`) |
+    | `variant` (optional) | `msd-spleen` (default), `spider` or `isles2022` |
+    | `return_segmentation` (optional) | `true` (default) returns the label map; `false` returns counts and checksums only |
+
+    Response for the sample CT (checksums shortened):
+
+    ```json
+    {"model": "nnunet-resenc-p150", "variant": "msd-spleen", "backend": "tt", "profile": "accurate",
+     "shape_zyx": [26, 204, 204], "label_image_sha256": "...", "voxel_counts": {"spleen": "..."},
+     "network_input_shape": [81, 251, 251], "n_tiles": 2,
+     "segmentation": {"format": "nifti", "encoding": "gzip+base64", "data": "..."},
+     "timing_ms": {"prepare": "...", "read": "...", "preprocess": "...", "network": "...", "export": "...", "call": "...", "decode": "...", "lock_wait": "...", "model_call": "...", "total": "..."}}
+    ```
+
+    - `segmentation.data` is a gzip NIfTI in the geometry of the first input channel; voxel value `i` is label `i`
+      of the checkpoint's `dataset.json` (`msd-spleen`: 1 spleen; `spider`: 1 to 9 vertebrae, 10 spinal canal, 11 to
+      19 discs; `isles2022`: 1 lesion). `voxel_counts` names every label present. `label_image_sha256` is the sha256
+      of the uint8 label array in z, y, x order.
+    - `network_input_shape` is the preprocessed volume the sliding window tiles; `n_tiles` the number of network
+      tiles run on the device.
+    - Errors: 400 for invalid base64, a channel count that does not match the variant, a file that is not a
+      single-file NIfTI-1, channels on different grids, a spacing or voxel count over the limits above, a `.nii.gz`
+      that decompresses past `NNUNET_RESENC_MAX_NIFTI_MB` (1024) or an unknown variant, all checked from the headers
+      before the request waits for the device; 413 for a body over `NNUNET_RESENC_MAX_BODY_MB` (1024); 422 for an
+      unknown field; 503 while the server starts, or with `Retry-After` when `NNUNET_RESENC_MAX_QUEUE` (2) requests
+      are already admitted; 500 for an inference failure, including NaN or inf in a tile's logits or the blended
+      logits.
+    - A Python API with the same output (`tt_nnunet_resenc.NnUNetResEnc`) is described in [`code/PYTHON.md`](code/PYTHON.md).
+
+    ### Example output
+
+    ![Three axial slices of the sample CT with the spleen label map computed on the p150 overlaid](media/sample_msd_spleen.png)
+
+    The sample CT with the label map of this package (`msd-spleen`, `accurate` profile, p150a). Attributions for
+    every file in `media/`: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - `msd-spleen` tile forward on the device, 80 x 256 x 256 (p50, N=10): 527.0 ms (`fast`), 535.2 ms (`accurate`)
+    - `msd-spleen` tile call with upload and read-back (p50, N=10): 572.5 ms (`fast`), 580.6 ms (`accurate`)
+    - Python call, spleen_17 CT, 27 tiles (p50, N=3): 21397 ms (`fast`), 21611 ms (`accurate`)
+    - Served `POST /predict`, spleen_17 CT, client wall (p50, N=3): 21625 ms (`fast`), 21827 ms (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. Every checkpoint is `fold_all`, trained on all labelled cases of its dataset, so no labelled case here is unseen by the model.
+    - Input is one 3D NIfTI per channel: no DICOM, no `.mha` (convert with SimpleITK first), no 4D series. Above 512 x 512 x 512 voxels after resampling, the request is refused with 400.
+    - Results differ from `nnUNetv2_predict` defaults: test-time mirroring is off, and only `fold_all` and `3d_fullres` are served. No cascade, no fold ensembling, no probabilities.
+    - Batch 1, one chip. The host CPU runs nnU-Net's reading, preprocessing and export; for `spider` the export is the largest host part.
+    - Only `accurate` was timed on `spider` and `isles2022`.
+  licensing: |
+    - The default checkpoint (`msd-spleen`) is CC-BY-SA-4.0, a share-alike licence: anything derived from those weights must be shared under CC-BY-SA-4.0 too. `spider` and `isles2022` are CC-BY-4.0.
+    - Weights: unmodified MIC-DKFZ nnU-Net v2 checkpoints, downloaded at serve time from the Hub at pinned commits, not redistributed here; each file is sha256-checked against `code/tt_nnunet_resenc/variants.json`. `msd-spleen`: [MIC-DKFZ/nnUNet_msd-spleen](https://huggingface.co/MIC-DKFZ/nnUNet_msd-spleen) @ `56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e`, CC-BY-SA-4.0. `spider`: [MIC-DKFZ/nnUNet_spider](https://huggingface.co/MIC-DKFZ/nnUNet_spider) @ `866f0d7f5374b6380e45bdbb04aee13126635989`, CC-BY-4.0. `isles2022`: [MIC-DKFZ/nnUNet_isles2022](https://huggingface.co/MIC-DKFZ/nnUNet_isles2022) @ `3f54edfa81d380830a0e50af999bbb2096e69648`, CC-BY-4.0. The checkpoints' `plans.json` and `dataset.json` are also copied in `code/tt_nnunet_resenc/plans/` (same licences, sha256-checked) so the engine's host tests can parse them without the weights.
+    - Upstream code: nnU-Net v2 2.8.1 and dynamic-network-architectures 0.4.4 (Apache-2.0) are installed from PyPI and called for reading, preprocessing, the sliding-window helpers, export and the reference network. The TTNN engine under `code/tt_nnunet_resenc/tt/` and `host/sliding_window.py` are copied from the totalsegmentator-p150 port (Apache-2.0; source commit and sha256 in `tt/ENGINE_SOURCE.json`). `host/sliding_window.py` is a line-for-line port of `predict_sliding_window_return_logits` from [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) 2.8.1 (Apache-2.0, Copyright 2019 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg), with the network call made pluggable.
+    - Port and serving code (`code/`): Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
+    - Samples: `code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz` is case spleen_10 of the Medical Segmentation Decathlon Task09_Spleen (Memorial Sloan Kettering Cancer Center; Antonelli et al., Nature Communications 2022), cropped around the spleen, CC-BY-SA-4.0; the `.reference.seg.nii.gz` next to it is the fp32 CPU label map of official nnU-Net v2 inference on it. Sources and checksums: `code/tt_nnunet_resenc/samples/README.md`. The evaluation volumes (MSD Task09, ISLES 2022, SPIDER) are not redistributed; `code/scripts/fetch_samples.sh` downloads them (ISLES 2022, Zenodo 7153326, is published under CC-BY-4.0; the data usage policy in the LICENSE file of its download adds that the data are not to be redistributed without the ISLES'22 team's written agreement and asks for the dataset citation, Hernandez Petzsche et al. 2022).
+    - Media: renders of the sample CT and this package's output, CC-BY-SA-4.0 like the sample; see [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150 (the same nnU-Net engine).
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+  license:
+    id: cc-by-sa-4.0
+  pipeline_tag: "image-segmentation"
+  base_model:
+    - "MIC-DKFZ/nnUNet_msd-spleen"
+    - "MIC-DKFZ/nnUNet_spider"
+    - "MIC-DKFZ/nnUNet_isles2022"

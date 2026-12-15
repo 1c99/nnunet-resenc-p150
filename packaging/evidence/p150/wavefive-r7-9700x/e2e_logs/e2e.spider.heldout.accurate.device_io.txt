@@ -1,0 +1,11 @@
+# 2026-12-10T23:00:55+09:00 attempt 1: python code/scripts/e2e.py --variant spider --split heldout --profile accurate
+Loading weights: spider (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: spider
+Warmup complete
+{"id": "SPIDER_100_t2", "voxel_label_agreement": 0.9999352731473183, "dice_vs_fp32_mean": 0.9991530109139863, "dice_vs_fp32_min": 0.9981772455642464, "n_tiles": 27}
+{"id": "SPIDER_101_t1", "voxel_label_agreement": 0.9999031533754441, "dice_vs_fp32_mean": 0.9994062468786666, "dice_vs_fp32_min": 0.9991095280498664, "n_tiles": 18}
+worst {"voxel_label_agreement": 0.9999031533754441, "dice_vs_fp32": 0.9991530109139863} fails_thresholds {} fails_gates {}
+wrote packaging/evidence/p150/e2e/spider.heldout.accurate.device_io.json
+EXIT 0 attempt 1

@@ -1,0 +1,38 @@
+{
+    "channel_names": {
+        "0": "MR"
+    },
+    "labels": {
+        "background": 0,
+        "vertebra_1": 1,
+        "vertebra_2": 2,
+        "vertebra_3": 3,
+        "vertebra_4": 4,
+        "vertebra_5": 5,
+        "vertebra_6": 6,
+        "vertebra_7": 7,
+        "vertebra_8": 8,
+        "vertebra_9": 9,
+        "disc_1": 11,
+        "disc_2": 12,
+        "disc_3": 13,
+        "disc_4": 14,
+        "disc_5": 15,
+        "disc_6": 16,
+        "disc_7": 17,
+        "disc_8": 18,
+        "disc_9": 19,
+        "spinal_canal": 10
+    },
+    "numTraining": 447,
+    "file_ending": ".nii.gz",
+    "name": "Dataset116_spider",
+    "description": "Sagittal lumbar spine MRI (T1, T2 and T2-SPACE series; 218 patients with low back pain from four Dutch hospitals) of the SPIDER dataset/challenge with segmentations of vertebrae, intervertebral discs and the spinal canal. Each MRI series is a separate case: SPIDER_<patient>_<t1|t2|t2SPACE> (447 cases), so the series of one patient share the patient number; the series are not registered to each other. Original SPIDER label values (vertebrae 1-n, spinal canal 100, discs 201-209) were remapped to 1-9, 10 and 11-19.",
+    "license": "CC-BY-4.0",
+    "reference": [
+        "https://spider.grand-challenge.org/"
+    ],
+    "citation": [
+        "van der Graaf JW, van Hooff ML, Buckens CFM, et al. (2024). Lumbar spine segmentation in MR images: a dataset and a public benchmark. Scientific Data 11, 264. https://doi.org/10.1038/s41597-024-03090-w"
+    ]
+}

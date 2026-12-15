@@ -1,0 +1,27 @@
+# A variant not preloaded (isles2022, server built with msd-spleen): prepare() stays on the host, the device network is built in the model call. Script, run from the repo root under the card lock:
+# run 2026-12-10 on the WAVEFIVE test PC p150a
+#   import json, os
+#   from pathlib import Path
+#   from tt_nnunet_resenc.api import NnUNetResEnc
+#   data = Path(os.path.expanduser("~/data/nnunet-resenc-p150"))
+#   case = json.loads(Path("eval/goldens/isles2022.gate.json").read_text())["cases"][0]
+#   with NnUNetResEnc.from_pretrained(backend="tt", profile="accurate", weights_dir=data / "weights", variant="msd-spleen") as m:
+#       print("preloaded", list(m._runtimes))
+#       p = m.prepare([str(data / f) for f in case["images"]], variant="isles2022")
+#       print("after prepare(isles2022): device networks", list(m._runtimes), "host bundles", list(m._bundles))
+#       assert "isles2022" not in m._runtimes
+#       out = m(p, variant="isles2022")
+#       print("after the call: device networks", list(m._runtimes))
+#       print(json.dumps({"id": case["id"], "label_image_sha256": out.to_dict(False)["label_image_sha256"], "n_tiles": out.n_tiles}))
+#       print("golden_label_sha256", case["golden_label_sha256"])
+Loading weights: msd-spleen (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: msd-spleen
+Warmup complete
+preloaded ['msd-spleen']
+after prepare(isles2022): device networks ['msd-spleen'] host bundles ['msd-spleen', 'isles2022']
+after the call: device networks ['msd-spleen', 'isles2022']
+{"id": "sub-strokecase0001", "label_image_sha256": "494e8d0213189048c29f1c0168256cc96ad4ed84c00cc2e11bd88202cde0b4bb", "n_tiles": 1}
+golden_label_sha256 ddd897ff927b1fca7826c777da1a299dac3e94c8787ec0125c2866f56147c9e7
+EXIT 0 attempt 1

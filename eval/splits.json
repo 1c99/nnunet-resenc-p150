@@ -1,0 +1,117 @@
+{
+ "msd-spleen": {
+  "gate": [
+   {
+    "id": "spleen_17",
+    "images": [
+     "raw/Task09_Spleen/imagesTr/spleen_17.nii.gz"
+    ],
+    "label": "raw/Task09_Spleen/labelsTr/spleen_17.nii.gz"
+   },
+   {
+    "id": "spleen_15",
+    "images": [
+     "raw/Task09_Spleen/imagesTs/spleen_15.nii.gz"
+    ],
+    "label": null
+   }
+  ],
+  "heldout": [
+   {
+    "id": "spleen_1",
+    "images": [
+     "raw/Task09_Spleen/imagesTs/spleen_1.nii.gz"
+    ],
+    "label": null
+   },
+   {
+    "id": "spleen_34",
+    "images": [
+     "raw/Task09_Spleen/imagesTs/spleen_34.nii.gz"
+    ],
+    "label": null
+   }
+  ],
+  "sample": [
+   {
+    "id": "msd_spleen_10_crop",
+    "images": [
+     "raw/sample/msd_spleen_10_crop.nii.gz"
+    ],
+    "label": null
+   }
+  ]
+ },
+ "isles2022": {
+  "gate": [
+   {
+    "id": "sub-strokecase0001",
+    "images": [
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0001/ses-0001/dwi/sub-strokecase0001_ses-0001_adc.nii.gz",
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0001/ses-0001/dwi/sub-strokecase0001_ses-0001_dwi.nii.gz"
+    ],
+    "label": "raw/ISLES-2022/ISLES-2022/derivatives/sub-strokecase0001/ses-0001/sub-strokecase0001_ses-0001_msk.nii.gz"
+   },
+   {
+    "id": "sub-strokecase0249",
+    "images": [
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0249/ses-0001/dwi/sub-strokecase0249_ses-0001_adc.nii.gz",
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0249/ses-0001/dwi/sub-strokecase0249_ses-0001_dwi.nii.gz"
+    ],
+    "label": "raw/ISLES-2022/ISLES-2022/derivatives/sub-strokecase0249/ses-0001/sub-strokecase0249_ses-0001_msk.nii.gz"
+   }
+  ],
+  "heldout": [
+   {
+    "id": "sub-strokecase0002",
+    "images": [
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0002/ses-0001/dwi/sub-strokecase0002_ses-0001_adc.nii.gz",
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0002/ses-0001/dwi/sub-strokecase0002_ses-0001_dwi.nii.gz"
+    ],
+    "label": "raw/ISLES-2022/ISLES-2022/derivatives/sub-strokecase0002/ses-0001/sub-strokecase0002_ses-0001_msk.nii.gz"
+   },
+   {
+    "id": "sub-strokecase0248",
+    "images": [
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0248/ses-0001/dwi/sub-strokecase0248_ses-0001_adc.nii.gz",
+     "raw/ISLES-2022/ISLES-2022/sub-strokecase0248/ses-0001/dwi/sub-strokecase0248_ses-0001_dwi.nii.gz"
+    ],
+    "label": "raw/ISLES-2022/ISLES-2022/derivatives/sub-strokecase0248/ses-0001/sub-strokecase0248_ses-0001_msk.nii.gz"
+   }
+  ]
+ },
+ "spider": {
+  "gate": [
+   {
+    "id": "SPIDER_1_t2",
+    "images": [
+     "raw/spider_nii/1_t2.nii.gz"
+    ],
+    "label": null
+   },
+   {
+    "id": "SPIDER_10_t1",
+    "images": [
+     "raw/spider_nii/10_t1.nii.gz"
+    ],
+    "label": null
+   }
+  ],
+  "heldout": [
+   {
+    "id": "SPIDER_100_t2",
+    "images": [
+     "raw/spider_nii/100_t2.nii.gz"
+    ],
+    "label": null
+   },
+   {
+    "id": "SPIDER_101_t1",
+    "images": [
+     "raw/spider_nii/101_t1.nii.gz"
+    ],
+    "label": null
+   }
+  ]
+ }
+}

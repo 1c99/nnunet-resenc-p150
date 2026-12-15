@@ -1,0 +1,56 @@
+{
+ "default": "msd-spleen",
+ "variants": {
+  "spider": {
+   "repo": "MIC-DKFZ/nnUNet_spider",
+   "revision": "866f0d7f5374b6380e45bdbb04aee13126635989",
+   "model_dir": "Dataset116_spider/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres",
+   "fold": "all",
+   "configuration": "3d_fullres",
+   "preset": "ResEnc L",
+   "license": "CC-BY-4.0",
+   "modality": "MRI",
+   "task": "lumbar spine: vertebrae, intervertebral discs and spinal canal (SPIDER)",
+   "channels": ["MR"],
+   "files": {
+    "plans.json": "d9b5772931505dba0f265866bcc3408a5cb32920873af18665a7f6d97d0fc067",
+    "dataset.json": "1fca49fdcbc2e6b3ecc74fd4f713e2f9ea160907f6908811ac14890ed72e547f",
+    "fold_all/checkpoint_final.safetensors": "097defe4ef0bc84c8d55687b4b0a9dfac77079301f9590eb4ff5aacc7c9e36b7"
+   }
+  },
+  "msd-spleen": {
+   "repo": "MIC-DKFZ/nnUNet_msd-spleen",
+   "revision": "56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e",
+   "model_dir": "Dataset009_Spleen/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres",
+   "fold": "all",
+   "configuration": "3d_fullres",
+   "preset": "ResEnc L",
+   "license": "CC-BY-SA-4.0",
+   "modality": "CT",
+   "task": "spleen (Medical Segmentation Decathlon Task09)",
+   "channels": ["CT"],
+   "files": {
+    "plans.json": "99e7b43ab14ede0f960cc2fb47f1a7dd8811cbe69c91e33544108ea87e090045",
+    "dataset.json": "4224b97293e83fc962d6007794e7b40ed1c7647155a78d5bc0bfd951957d5fd3",
+    "fold_all/checkpoint_final.safetensors": "f171f20b94072f7c64cdfc2ff8872044c656806e47ca77e080ea222857fe86f4"
+   }
+  },
+  "isles2022": {
+   "repo": "MIC-DKFZ/nnUNet_isles2022",
+   "revision": "3f54edfa81d380830a0e50af999bbb2096e69648",
+   "model_dir": "Dataset059_ISLES2022/nnUNetTrainer__nnUNetResEncUNetMPlans__3d_fullres",
+   "fold": "all",
+   "configuration": "3d_fullres",
+   "preset": "ResEnc M",
+   "license": "CC-BY-4.0",
+   "modality": "MRI",
+   "task": "ischemic stroke lesion from ADC and DWI (ISLES 2022)",
+   "channels": ["ADC", "DWI"],
+   "files": {
+    "plans.json": "637a245af4904cb747b8598020d0d9889f88a27758ab88f23dc72e04c7f4b8c3",
+    "dataset.json": "42614d484dd885d198a5698b23f147bd8d12e0cc57371a146f03ff179335bb78",
+    "fold_all/checkpoint_final.safetensors": "9d6143f6dc0e4adaf4a006399fa589649dccb0ff986d26197de41eda6c44373e"
+   }
+  }
+ }
+}

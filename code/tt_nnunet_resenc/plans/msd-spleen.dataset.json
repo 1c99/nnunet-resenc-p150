@@ -1,0 +1,21 @@
+{
+    "channel_names": {
+        "0": "CT"
+    },
+    "labels": {
+        "background": 0,
+        "spleen": 1
+    },
+    "numTraining": 41,
+    "file_ending": ".nii.gz",
+    "name": "Dataset009_Spleen",
+    "description": "Portal venous phase CT of patients undergoing chemotherapy for liver metastases at Memorial Sloan Kettering Cancer Center, with spleen segmentations. This is Task09_Spleen of the Medical Segmentation Decathlon (MSD), converted 1:1 from the MSD release: 41 labeled training cases in imagesTr/labelsTr, the 20 unlabeled MSD test cases in imagesTs.",
+    "license": "CC-BY-SA-4.0",
+    "reference": [
+        "http://medicaldecathlon.com/"
+    ],
+    "citation": [
+        "Simpson AL, Antonelli M, Bakas S, et al. (2019). A large annotated medical image dataset for the development and evaluation of segmentation algorithms. arXiv:1902.09063. https://doi.org/10.48550/arXiv.1902.09063",
+        "Antonelli M, Reinke A, Bakas S, et al. (2022). The Medical Segmentation Decathlon. Nature Communications 13, 4128. https://doi.org/10.1038/s41467-022-30695-9"
+    ]
+}
