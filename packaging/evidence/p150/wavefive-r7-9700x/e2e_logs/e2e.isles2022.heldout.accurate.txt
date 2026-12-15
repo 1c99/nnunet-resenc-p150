@@ -1,0 +1,11 @@
+# 2026-12-10T22:33:30+09:00 attempt 1: python code/scripts/e2e.py --variant isles2022 --split heldout --profile accurate
+Loading weights: isles2022 (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: isles2022
+Warmup complete
+{"id": "sub-strokecase0002", "voxel_label_agreement": 1.0, "dice_vs_fp32_mean": 1.0, "dice_vs_fp32_min": 1.0, "n_tiles": 1}
+{"id": "sub-strokecase0248", "voxel_label_agreement": 0.9999918619791667, "dice_vs_fp32_mean": 0.9975851891601825, "dice_vs_fp32_min": 0.9975851891601825, "n_tiles": 1}
+worst {"voxel_label_agreement": 0.9999918619791667, "dice_vs_fp32": 0.9975851891601825} fails_thresholds {} fails_gates {}
+wrote packaging/evidence/p150/e2e/isles2022.heldout.accurate.json
+EXIT 0 attempt 1

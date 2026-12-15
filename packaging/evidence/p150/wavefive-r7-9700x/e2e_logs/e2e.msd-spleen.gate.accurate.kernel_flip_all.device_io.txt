@@ -1,0 +1,11 @@
+# 2026-12-10T22:27:23+09:00 attempt 1: python code/scripts/e2e.py --variant msd-spleen --split gate --profile accurate --control kernel_flip_all
+Loading weights: msd-spleen (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: msd-spleen
+Warmup complete
+{"id": "spleen_17", "voxel_label_agreement": 0.9996604919433594, "dice_vs_fp32_mean": 0.9571545123316966, "dice_vs_fp32_min": 0.9571545123316966, "n_tiles": 27}
+{"id": "spleen_15", "voxel_label_agreement": 0.9993624436227899, "dice_vs_fp32_mean": 0.9285030789494422, "dice_vs_fp32_min": 0.9285030789494422, "n_tiles": 18}
+worst {"voxel_label_agreement": 0.9993624436227899, "dice_vs_fp32": 0.9285030789494422} fails_thresholds {"gate.voxel_label_agreement_msd_spleen": 0.9993624436227899, "gate.dice_vs_fp32_msd_spleen": 0.9285030789494422} fails_gates {"gate.voxel_label_agreement_msd_spleen": 0.9993624436227899, "gate.dice_vs_fp32_msd_spleen": 0.9285030789494422}
+wrote packaging/evidence/p150/e2e/msd-spleen.gate.accurate.kernel_flip_all.device_io.json
+EXIT 0 attempt 1

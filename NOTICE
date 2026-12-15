@@ -1,0 +1,44 @@
+nnunet-resenc-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, the nnU-Net authors (MIC-DKFZ, German
+Cancer Research Center) or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  Unmodified nnU-Net v2 ResEnc L checkpoints by MIC-DKFZ, downloaded from these repositories at run time and not
+  redistributed here; each file is sha256-checked against code/tt_nnunet_resenc/variants.json.
+  MIC-DKFZ/nnUNet_msd-spleen, commit 56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e, CC-BY-SA-4.0
+    https://huggingface.co/MIC-DKFZ/nnUNet_msd-spleen
+    ShareAlike: anything derived from these weights must be shared under CC-BY-SA-4.0.
+  MIC-DKFZ/nnUNet_spider, commit 866f0d7f5374b6380e45bdbb04aee13126635989, CC-BY-4.0
+    https://huggingface.co/MIC-DKFZ/nnUNet_spider
+  MIC-DKFZ/nnUNet_isles2022, commit 3f54edfa81d380830a0e50af999bbb2096e69648, CC-BY-4.0
+    https://huggingface.co/MIC-DKFZ/nnUNet_isles2022
+  code/tt_nnunet_resenc/plans/*.plans.json and *.dataset.json are unmodified copies of each checkpoint's plans.json
+  and dataset.json from the repositories above. They carry the licence of their checkpoint (CC-BY-SA-4.0 for
+  msd-spleen, CC-BY-4.0 for spider and isles2022), not the Apache-2.0 code licence.
+
+Third-party code used or followed
+  nnU-Net v2 2.8.1 (https://github.com/MIC-DKFZ/nnUNet), Apache-2.0, Copyright 2019 Division of Medical Image
+  Computing, German Cancer Research Center (DKFZ), Heidelberg. Installed from PyPI;
+  code/tt_nnunet_resenc/host/sliding_window.py is a line-for-line port of its
+  predict_sliding_window_return_logits, with the network call made pluggable.
+  dynamic-network-architectures 0.4.4, Apache-2.0, installed from PyPI.
+  The TTNN engine under code/tt_nnunet_resenc/tt/ is copied from the totalsegmentator-p150 port, Apache-2.0
+  (source commit and sha256 in code/tt_nnunet_resenc/tt/ENGINE_SOURCE.json).
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+
+Data
+  code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz is case spleen_10 of the Medical Segmentation Decathlon
+  Task09_Spleen (data provider: Memorial Sloan Kettering Cancer Center; Antonelli et al., "The Medical Segmentation
+  Decathlon", Nature Communications 13, 4128, 2022), cropped around the spleen, CC-BY-SA-4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/). msd_spleen_10_crop.reference.seg.nii.gz is the fp32 CPU label
+  map of official nnU-Net v2 inference on it, and the renders in media/ show the same sample; both carry
+  CC-BY-SA-4.0. Sources and checksums: code/tt_nnunet_resenc/samples/README.md and media/ATTRIBUTION.md.
+  The evaluation volumes (MSD Task09, ISLES 2022, SPIDER) are not redistributed; code/scripts/fetch_samples.sh
+  downloads them. ISLES 2022 (Zenodo 7153326) is CC-BY-4.0, and its data usage policy forbids redistribution
+  without the ISLES'22 team's written agreement and asks for the citation Hernandez Petzsche et al. 2022.
+  The repository holds no patient data beyond this one public, de-identified dataset crop.

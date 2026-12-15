@@ -1,0 +1,10 @@
+# 2026-12-10T22:37:59+09:00 attempt 1: python -m pytest -q -p no:cacheprovider -s code/tt_nnunet_resenc/tests/test_pcc_device.py
+msd-spleen accurate {"min_stage_pcc": 0.9999710319837317, "max_stage_nrmse": 0.007199504055209024, "argmax_agreement": 0.9999977350234985}
+.msd-spleen fast {"min_stage_pcc": 0.9999308864688223, "max_stage_nrmse": 0.011118971325252304, "argmax_agreement": 0.9999955892562866}
+.isles2022 accurate {"min_stage_pcc": 0.999972201455479, "max_stage_nrmse": 0.007105013551106215, "argmax_agreement": 0.9999983906745911}
+.isles2022 fast {"min_stage_pcc": 0.9999377820357278, "max_stage_nrmse": 0.010628412049821474, "argmax_agreement": 0.9999951124191284}
+.spider accurate {"min_stage_pcc": 0.9999686064219145, "max_stage_nrmse": 0.006829185165522358, "argmax_agreement": 0.999678373336792}
+.spider fast {"min_stage_pcc": 0.9999251761048032, "max_stage_nrmse": 0.010498269946897574, "argmax_agreement": 0.9996501207351685}
+.
+6 passed in 231.59s (0:03:51)
+EXIT 0 attempt 1

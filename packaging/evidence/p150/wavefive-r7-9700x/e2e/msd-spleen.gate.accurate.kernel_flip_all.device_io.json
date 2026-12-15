@@ -1,0 +1,84 @@
+{
+ "variant": "msd-spleen",
+ "split": "gate",
+ "profile": "accurate",
+ "backend": "tt",
+ "control": "kernel_flip_all",
+ "device": {
+  "backend": "tt",
+  "device_id": 0,
+  "dispatch": "worker",
+  "grid": "11x10",
+  "l1_small_size": 32768,
+  "open": true
+ },
+ "boot_s": 4.3,
+ "cases": [
+  {
+   "id": "spleen_17",
+   "voxel_label_agreement": 0.9996604919433594,
+   "dice_vs_fp32": {
+    "1": 0.9571545123316966
+   },
+   "dice_vs_fp32_mean": 0.9571545123316966,
+   "dice_vs_fp32_min": 0.9571545123316966,
+   "n_tiles": 27,
+   "network_input_shape": [
+    148,
+    396,
+    396
+   ],
+   "timing_ms": {
+    "prepare": 182.31,
+    "read": 77.931,
+    "preprocess": 1742.362,
+    "network": 18100.367,
+    "export": 3468.957,
+    "call": 23605.251
+   },
+   "label_image_sha256": "e821cd718ed749d0aa25cde9c1590775c8706091054e097576863f31e0e6392c",
+   "golden_label_sha256": "149845d36559beb8e4bbc9507d9752f86df8ab41e0ed54029e167e9b5b4aa81c",
+   "identical_to_golden": false
+  },
+  {
+   "id": "spleen_15",
+   "voxel_label_agreement": 0.9993624436227899,
+   "dice_vs_fp32": {
+    "1": 0.9285030789494422
+   },
+   "dice_vs_fp32_mean": 0.9285030789494422,
+   "dice_vs_fp32_min": 0.9285030789494422,
+   "n_tiles": 18,
+   "network_input_shape": [
+    119,
+    478,
+    478
+   ],
+   "timing_ms": {
+    "prepare": 66.372,
+    "read": 21.608,
+    "preprocess": 1531.713,
+    "network": 10784.006,
+    "export": 1725.9,
+    "call": 14142.763
+   },
+   "label_image_sha256": "279efc2cc1751c7b154d33748ef744efbeb5cce3cc87f1f02fb5fbbf9218ff5f",
+   "golden_label_sha256": "f5e5ffeefe040ccbfc4ec3592235669fd40981d50f3b4ab5ba2dd44063b0ca1b",
+   "identical_to_golden": false
+  }
+ ],
+ "worst": {
+  "voxel_label_agreement": 0.9993624436227899,
+  "dice_vs_fp32": 0.9285030789494422
+ },
+ "fails_thresholds": {
+  "gate.voxel_label_agreement_msd_spleen": 0.9993624436227899,
+  "gate.dice_vs_fp32_msd_spleen": 0.9285030789494422
+ },
+ "fails_gates": {
+  "gate.voxel_label_agreement_msd_spleen": 0.9993624436227899,
+  "gate.dice_vs_fp32_msd_spleen": 0.9285030789494422
+ },
+ "goldens": "eval/goldens/msd-spleen.gate.json",
+ "tile_io": "device"
+}

@@ -1,0 +1,9 @@
+# 2026-12-10T22:55:37+09:00 attempt 1: python examples/quickstart.py --backend tt --profile accurate --out-dir ~/runs/out/quickstart
+Loading weights: msd-spleen (Hugging Face Hub)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: msd-spleen
+Warmup complete
+{'spleen': 52653}
+msd-spleen on tt (accurate): 2 tiles -> ~/runs/out/quickstart/quickstart.json  timing_ms={'prepare': 7.881, 'read': 2.746, 'preprocess': 299.322, 'network': 1871.024, 'export': 208.277, 'call': 2410.131}
+EXIT 0 attempt 1

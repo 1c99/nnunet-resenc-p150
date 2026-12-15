@@ -1,0 +1,11 @@
+# 2026-12-10T22:33:23+09:00 attempt 1: python code/scripts/e2e.py --variant isles2022 --split gate --profile accurate --control tile_offset
+Loading weights: isles2022 (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: isles2022
+Warmup complete
+{"id": "sub-strokecase0001", "voxel_label_agreement": 0.998347733785295, "dice_vs_fp32_mean": 0.0, "dice_vs_fp32_min": 0.0, "n_tiles": 1}
+{"id": "sub-strokecase0249", "voxel_label_agreement": 0.99667236328125, "dice_vs_fp32_mean": 0.011602610587382161, "dice_vs_fp32_min": 0.011602610587382161, "n_tiles": 1}
+worst {"voxel_label_agreement": 0.99667236328125, "dice_vs_fp32": 0.0} fails_thresholds {"gate.voxel_label_agreement_isles2022": 0.99667236328125, "gate.dice_vs_fp32_isles2022": 0.0} fails_gates {"gate.voxel_label_agreement_isles2022": 0.99667236328125, "gate.dice_vs_fp32_isles2022": 0.0}
+wrote packaging/evidence/p150/e2e/isles2022.gate.accurate.tile_offset.device_io.json
+EXIT 0 attempt 1

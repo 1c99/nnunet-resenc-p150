@@ -1,0 +1,120 @@
+{
+ "variant": "spider",
+ "split": "gate",
+ "profile": "accurate",
+ "backend": "tt",
+ "control": "tile_offset",
+ "device": {
+  "backend": "tt",
+  "device_id": 0,
+  "dispatch": "worker",
+  "grid": "11x10",
+  "l1_small_size": 32768,
+  "open": true
+ },
+ "boot_s": 4.6,
+ "cases": [
+  {
+   "id": "SPIDER_1_t2",
+   "voxel_label_agreement": 0.9870488599851706,
+   "dice_vs_fp32": {
+    "1": 0.6703308946410665,
+    "2": 0.7273119155101601,
+    "3": 0.7281449893390192,
+    "4": 0.7150154068234184,
+    "5": 0.7081809432146294,
+    "6": 0.7400947210350006,
+    "7": 0.773718720727954,
+    "8": null,
+    "9": null,
+    "11": 0.38712921065862244,
+    "12": 0.6870160619440712,
+    "13": 0.7505190311418685,
+    "14": 0.7359882005899705,
+    "15": 0.6947747747747748,
+    "16": 0.6375516956162117,
+    "17": 0.6293314665733286,
+    "18": null,
+    "19": null,
+    "10": 0.5286955438607418
+   },
+   "dice_vs_fp32_mean": 0.6742535717633892,
+   "dice_vs_fp32_min": 0.38712921065862244,
+   "n_tiles": 36,
+   "network_input_shape": [
+    251,
+    437,
+    448
+   ],
+   "timing_ms": {
+    "prepare": 36.342,
+    "read": 9.339,
+    "preprocess": 2533.406,
+    "network": 35601.406,
+    "export": 20773.026,
+    "call": 59061.995
+   },
+   "label_image_sha256": "5edc455ce1bfe4d04a09e5a178208b39d6e1ba8915ea04bb6abfd34ade0596f1",
+   "golden_label_sha256": "81218de3484ed8113bb8e516bf74741b0f14ba1e5e61c935da3d97e9322e382e",
+   "identical_to_golden": false
+  },
+  {
+   "id": "SPIDER_10_t1",
+   "voxel_label_agreement": 0.9523904190582483,
+   "dice_vs_fp32": {
+    "1": 0.7063099860881459,
+    "2": 0.7532571337223244,
+    "3": 0.7428832002993265,
+    "4": 0.7506027903674749,
+    "5": 0.7025273191161604,
+    "6": 0.7168920810691899,
+    "7": 0.7090872333973517,
+    "8": 0.01998001998001998,
+    "9": null,
+    "11": 0.43044832038073055,
+    "12": 0.6078853046594982,
+    "13": 0.7324461605644809,
+    "14": 0.7287526176458967,
+    "15": 0.5953011835364777,
+    "16": 0.4402692363565929,
+    "17": 0.6347771741743186,
+    "18": 0.7057120890054724,
+    "19": null,
+    "10": 0.49624756291897765
+   },
+   "dice_vs_fp32_mean": 0.6160811419577906,
+   "dice_vs_fp32_min": 0.01998001998001998,
+   "n_tiles": 12,
+   "network_input_shape": [
+    100,
+    422,
+    448
+   ],
+   "timing_ms": {
+    "prepare": 62.787,
+    "read": 8.11,
+    "preprocess": 1091.346,
+    "network": 11640.813,
+    "export": 22504.042,
+    "call": 35345.908
+   },
+   "label_image_sha256": "2fa7721e26d9e669e68be65797a6d41f2add231513f86bbe99671a6829885bea",
+   "golden_label_sha256": "e15aef495d3428677da7365adc1e88fb32f7e156395a80d355aab91afa18bace",
+   "identical_to_golden": false
+  }
+ ],
+ "worst": {
+  "voxel_label_agreement": 0.9523904190582483,
+  "dice_vs_fp32": 0.6160811419577906
+ },
+ "fails_thresholds": {
+  "gate.voxel_label_agreement_spider": 0.9523904190582483,
+  "gate.dice_vs_fp32_spider": 0.6160811419577906
+ },
+ "fails_gates": {
+  "gate.voxel_label_agreement_spider": 0.9523904190582483,
+  "gate.dice_vs_fp32_spider": 0.6160811419577906
+ },
+ "goldens": "eval/goldens/spider.gate.json",
+ "tile_io": "device"
+}

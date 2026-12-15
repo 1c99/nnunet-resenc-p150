@@ -1,0 +1,11 @@
+# 2026-12-10T22:35:20+09:00 attempt 1: python code/scripts/e2e.py --variant spider --split gate --profile accurate
+Loading weights: spider (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: spider
+Warmup complete
+{"id": "SPIDER_1_t2", "voxel_label_agreement": 0.9999618450321305, "dice_vs_fp32_mean": 0.998720472828476, "dice_vs_fp32_min": 0.9958100558659218, "n_tiles": 36}
+{"id": "SPIDER_10_t1", "voxel_label_agreement": 0.9998829951902636, "dice_vs_fp32_mean": 0.9989028039135966, "dice_vs_fp32_min": 0.9955067398901648, "n_tiles": 12}
+worst {"voxel_label_agreement": 0.9998829951902636, "dice_vs_fp32": 0.998720472828476} fails_thresholds {} fails_gates {}
+wrote packaging/evidence/p150/e2e/spider.gate.accurate.device_io.json
+EXIT 0 attempt 1
