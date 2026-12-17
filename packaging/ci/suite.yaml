@@ -1,0 +1,27 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-10 p150a runs.
+# The bench reads the spleen_17 CT of the Medical Segmentation Decathlon (Task09_Spleen) under {data}/raw.
+schema: tt-med-ci/1
+port: nnunet-resenc-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+device_suite:
+  - step: tile_io
+    pytest: ["-q", "code/tt_nnunet_resenc/tests/test_tile_io_device.py"]
+    env: {}
+  - step: pcc
+    pytest: ["-q", "-s", "code/tt_nnunet_resenc/tests/test_pcc_device.py"]
+    env: {}
+    ram: true
+  - step: e2e_controls
+    pytest: ["-q", "code/tt_nnunet_resenc/tests/test_e2e_device.py"]
+    env: {NNUNET_RESENC_E2E_RUNS: "msd-spleen:sample"}
+bench:
+  - run: spleen17_accurate
+    argv: ["python", "code/scripts/bench.py", "--variant", "msd-spleen", "--images",
+           "{data}/raw/Task09_Spleen/imagesTr/spleen_17.nii.gz", "--profile", "accurate", "--tile-iters", "10",
+           "--iters", "3", "--out", "{out}"]
+    ram: true
+    metrics:
+      - {name: whole_call_p50, path: [volume_ms, call, p50], unit: ms, better: lower, n: 3,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json}

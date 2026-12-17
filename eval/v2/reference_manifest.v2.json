@@ -1,0 +1,281 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "nnunet-resenc-p150",
+ "port_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "msd-spleen.sample",
+   "status": "ok",
+   "path": "eval/cache/v2/msd-spleen.sample.fp32.safetensors",
+   "sha256": "4164c0944211c5cf01becd6ccf8e1b757491c934027d9c8f0cd0521c9c3da804",
+   "bytes": 4328152,
+   "tensor_sha256": "bebe9c7c06a6487c19ef1f5c13ea0bd4b66c077f766a511d00b07c1733878e29",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "msd-spleen.gate",
+   "status": "ok",
+   "path": "eval/cache/v2/msd-spleen.gate.fp32.safetensors",
+   "sha256": "f314b2ad9dd07022fb19a92d60c1b72ec5c48a21f1edc4e92717d8bb6146e0d5",
+   "bytes": 139460784,
+   "tensor_sha256": "d2450617e21c6d5335bd43859a90c71fc480f82c8aa15eec8859d97d92630bd7",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "msd-spleen.heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/msd-spleen.heldout.fp32.safetensors",
+   "sha256": "b81e68a6861e335d91fde87a8144ed00fc6c10899682682bcb5667a6b1231160",
+   "bytes": 85983400,
+   "tensor_sha256": "0b7d637c44a2a6013b8d55f81e77f52be983832e47f863062e7cb5544f884e08",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "isles2022.gate",
+   "status": "ok",
+   "path": "eval/cache/v2/isles2022.gate.fp32.safetensors",
+   "sha256": "098616678d75ae37459466bbf6415bfacdc3ddf4e42f2e62899319c320d47acf",
+   "bytes": 5301416,
+   "tensor_sha256": "65b69f18636b19967a4a626d258bfe7637487690a4846a3f22e306d7838dd7c2",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "isles2022.heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/isles2022.heldout.fp32.safetensors",
+   "sha256": "9e1ab7a8697e6a6922ab18fac50bbca4cafe7e060eb77b41700d53e3b0beefcc",
+   "bytes": 8036520,
+   "tensor_sha256": "c25840a6db1b66ee9f26a76dedd570aad8eb84284adad9aae666c49ffd61f6d0",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "spider.gate",
+   "status": "ok",
+   "path": "eval/cache/v2/spider.gate.fp32.safetensors",
+   "sha256": "91dc549316355e6aea0a68b779bbb324d3868e14739956081a64f5319e40d439",
+   "bytes": 99957928,
+   "tensor_sha256": "1473bdc482d235c3ba2584ddf170fa57709f728b4197a7f9bb11d51f07b98c0c",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "spider.heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/spider.heldout.fp32.safetensors",
+   "sha256": "0f6dfb1fb6e7cbb1780710c7c303b4897b22e26de93873cb342b82bbd003fee0",
+   "bytes": 39423064,
+   "tensor_sha256": "ef9cdda8c304d1628cbde1c22d86a9c61f1dd18db4b759c62d74626fd2d80163",
+   "computed_at_commit": "b64ae4aed4167496fdceae0cb78aa9a71e38a40c"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "msd-spleen.sample",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "msd-spleen.gate",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "msd-spleen.heldout",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "isles2022.gate",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "isles2022.heldout",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "spider.gate",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "spider.heldout",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  }
+ ],
+ "inputs": {
+  "msd-spleen.sample": {
+   "variant": "msd-spleen",
+   "n": 1,
+   "cases": [
+    {
+     "id": "msd_spleen_10_crop",
+     "image_sha256": [
+      "fc03de23351fa0254e496cb270f40887c416fc356efde216498fd609e6317edb"
+     ]
+    }
+   ]
+  },
+  "msd-spleen.gate": {
+   "variant": "msd-spleen",
+   "n": 2,
+   "cases": [
+    {
+     "id": "spleen_17",
+     "image_sha256": [
+      "966e2d5975d56849926d088054a175de88cad828b8ce04fab0663c079166c520"
+     ]
+    },
+    {
+     "id": "spleen_15",
+     "image_sha256": [
+      "a3cd64aba6371acc20f0bf45bd3dfe2d983de2d6761266347935354c630e861a"
+     ]
+    }
+   ]
+  },
+  "msd-spleen.heldout": {
+   "variant": "msd-spleen",
+   "n": 2,
+   "cases": [
+    {
+     "id": "spleen_1",
+     "image_sha256": [
+      "a502f7e81d6b3742f5100e501b4e80180264d00e9aa04dfee43d821b1c6b07e7"
+     ]
+    },
+    {
+     "id": "spleen_34",
+     "image_sha256": [
+      "95fdf79b142a5395677f600b955605adf1c4db760aade45ff061db4a2eb46bcc"
+     ]
+    }
+   ]
+  },
+  "isles2022.gate": {
+   "variant": "isles2022",
+   "n": 2,
+   "cases": [
+    {
+     "id": "sub-strokecase0001",
+     "image_sha256": [
+      "9026d12f9595e438705f7e3bbe3319345cf6ba55b339fd8b21fabcbbc9c7fc15",
+      "afdc5bb8ead4121bda6a250632ba559da3af9e5bc0afad5a30ecc9425ae5dd9e"
+     ]
+    },
+    {
+     "id": "sub-strokecase0249",
+     "image_sha256": [
+      "b699d5ed35c0e7f61b7d7682199554a011c0a0004733d9eca7e8b1542bc66625",
+      "6e8999306c2515164fb59ce75aa7bda695b4904c60ebd7186199d3fc646a6a40"
+     ]
+    }
+   ]
+  },
+  "isles2022.heldout": {
+   "variant": "isles2022",
+   "n": 2,
+   "cases": [
+    {
+     "id": "sub-strokecase0002",
+     "image_sha256": [
+      "bece6768b66e9d1d7909bb2c1e7171310d45765ffe118a05a06c8bdcf138524e",
+      "12fd0371a6349cbf8005077f84d07c48da0a6579224e847b4aa215bbefbc9fde"
+     ]
+    },
+    {
+     "id": "sub-strokecase0248",
+     "image_sha256": [
+      "4a7d3406d7ef7270857a0fd9dfdfaf8d550d3a29966ec5a2c3347bcbad75edbd",
+      "ab9526b7ccc8ad040d05f7df292652d24391cd8d05c049dcea21aa0231317e19"
+     ]
+    }
+   ]
+  },
+  "spider.gate": {
+   "variant": "spider",
+   "n": 2,
+   "cases": [
+    {
+     "id": "SPIDER_1_t2",
+     "image_sha256": [
+      "e9f56f0b97f61f43db5877786a8ae33a185638b8336bebc9c64c8f5e18b4504b"
+     ]
+    },
+    {
+     "id": "SPIDER_10_t1",
+     "image_sha256": [
+      "60237b1f4e444f18c7b1aa2811d2b3b019bd05638dc16cde413c850d5a32ffd4"
+     ]
+    }
+   ]
+  },
+  "spider.heldout": {
+   "variant": "spider",
+   "n": 2,
+   "cases": [
+    {
+     "id": "SPIDER_100_t2",
+     "image_sha256": [
+      "18fd5c5284268d2a025526e79c5437afb0c26e593d05f40943903c4694a4eb79"
+     ]
+    },
+    {
+     "id": "SPIDER_101_t1",
+     "image_sha256": [
+      "28aaee2930fb1e3800ae562ad396bb58578c160a5cfef064e8e627c389450a08"
+     ]
+    }
+   ]
+  }
+ },
+ "created": "2026-12-16T04:41:40+09:00"
+}

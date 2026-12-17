@@ -22,7 +22,7 @@ ap.add_argument("--out-dir", default=str(REPO / "examples" / "output"))
 args = ap.parse_args()
 out_dir = Path(args.out_dir)
 out_dir.mkdir(parents=True, exist_ok=True)
-REF = SAMPLES / "sample.reference.json"   # release v0.1 ships no reference files: fall back to the same sample
+REF = SAMPLES / "sample.reference.json"   # this release ships no reference files: fall back to the same sample
 sample = json.loads(REF.read_text()) if REF.is_file() else {"variant": "msd-spleen",
                                                             "images": ["msd_spleen_10_crop.nii.gz"]}
 channels = [str(SAMPLES / f) for f in sample["images"]]

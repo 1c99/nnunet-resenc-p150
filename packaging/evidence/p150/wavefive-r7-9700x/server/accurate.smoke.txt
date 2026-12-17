@@ -1,4 +1,0 @@
-PASS nnunet-resenc-p150 backend=tt profile=accurate variant=msd-spleen n_tiles=2 voxel_label_agreement=0.9999898337917369 rtt_s=2.4
-{"client_rtt_ms": {"p50": 21827.179, "p99": 21842.974, "mean": 21830.805, "n": 3}, "total": {"p50": 21777.206, "p99": 21791.89, "mean": 21780.425, "n": 3}}
-{"client_rtt_ms": {"p50": 1735.08, "p99": 1742.859, "mean": 1736.576, "n": 5}, "total": {"p50": 1731.326, "p99": 1738.966, "mean": 1732.752, "n": 5}}
-smoke exit 0, server exit 143

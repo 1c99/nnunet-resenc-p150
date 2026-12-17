@@ -1,0 +1,121 @@
+# 2026-12-16T09:24:29Z commit 25b6c98: ref-one --role bf16 --split msd-spleen.sample, canonical environment (cleanroom run_nnunet.sh without the RAM lock: one small sample)
+perform_everything_on_device=True is only supported for cuda devices! Setting this to False
+There are 1 cases in the source folder
+I am process 0 out of 1 (max process ID is 0, we start counting with 0!)
+There are 1 cases that I would like to predict
+
+Predicting msd_spleen_10_crop.nii.gz:
+perform_everything_on_device: False
+Traceback (most recent call last):
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2.py", line 249, in <module>
+    main()
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2.py", line 245, in main
+    a.fn(a)
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2.py", line 95, in ref_one
+    _entry_path(args.split, args.role).write_text(json.dumps(_ref_one(args.role, args.split)) + "\n")
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2.py", line 83, in _ref_one
+    outs = (run or port.reference(ROLES[role]))(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2_port.py", line 122, in run
+    pred.predict_from_files([[str(p) for p in c.images]], [str(dest)], save_probabilities=False,
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 304, in predict_from_files
+    return self.predict_from_data_iterator(data_iterator, save_probabilities, num_processes_segmentation_export)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 422, in predict_from_data_iterator
+    prediction = self.predict_logits_from_preprocessed_data(data).cpu().detach().numpy()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 555, in predict_logits_from_preprocessed_data
+    prediction = self.predict_sliding_window_return_logits(data).to('cpu')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 737, in predict_sliding_window_return_logits
+    predicted_logits = self._internal_predict_sliding_window_return_logits(data, slicers,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 694, in _internal_predict_sliding_window_return_logits
+    raise e
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 672, in _internal_predict_sliding_window_return_logits
+    prediction = self._internal_maybe_mirror_and_predict(workon)[0].to(results_device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/data/nnunet-resenc-p150/nnUNet-master/nnunetv2/inference/predict_from_raw_data.py", line 606, in _internal_maybe_mirror_and_predict
+    prediction = self.network(x)
+                 ^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/dynamic_network_architectures/architectures/unet.py", line 180, in forward
+    skips = self.encoder(x)
+            ^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/dynamic_network_architectures/building_blocks/residual_encoders.py", line 140, in forward
+    x = s(x)
+        ^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/dynamic_network_architectures/building_blocks/residual.py", line 341, in forward
+    return self.blocks(x)
+           ^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/dynamic_network_architectures/building_blocks/residual.py", line 105, in forward
+    residual = self.skip(x)
+               ^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/tt-metal/python_env/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 896, in forward
+    return F.avg_pool3d(
+           ^^^^^^^^^^^^^
+NotImplementedError: "avg_pool3d_out_frame" not implemented for 'BFloat16'
+[rc=1]
