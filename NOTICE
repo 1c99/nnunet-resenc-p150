@@ -42,3 +42,5 @@ Data
   downloads them. ISLES 2022 (Zenodo 7153326) is CC-BY-4.0, and its data usage policy forbids redistribution
   without the ISLES'22 team's written agreement and asks for the citation Hernandez Petzsche et al. 2022.
   The repository holds no patient data beyond this one public, de-identified dataset crop.
+
+Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.

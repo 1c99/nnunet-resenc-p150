@@ -1,0 +1,24 @@
+# refs --jobs 3, attempt 1 (stopped in load_split before computing anything; fixed in b64ae4a)
+    return Split(split, variant, tuple(Case(i, tuple(DATA / p for p in paths[i])) for i in ids))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/nnunet-resenc-p150/code/scripts/cleanroom_v2_port.py", line 82, in <genexpr>
+    return Split(split, variant, tuple(Case(i, tuple(DATA / p for p in paths[i])) for i in ids))
+                                                                       ~~~~~^^^
+TypeError: unhashable type: 'dict'
+
+# refs --jobs 3 (under ~/.ram.lock)
+[rc=0] fp32 msd-spleen.sample: n=1 51.3s tensor_sha256=bebe9c7c06a6487c
+[rc=0] fp32 isles2022.gate: n=2 15.7s tensor_sha256=65b69f18636b1996
+[rc=0] fp32 isles2022.heldout: n=2 15.4s tensor_sha256=c25840a6db1b66ee
+[rc=0] fp32 msd-spleen.heldout: n=2 998.0s tensor_sha256=0b7d637c44a2a601
+[rc=0] fp32 msd-spleen.gate: n=2 1002.7s tensor_sha256=d2450617e21c6d53
+[rc=0] fp32 spider.gate: n=2 1015.9s tensor_sha256=1473bdc482d235c3
+[rc=0] fp32 spider.heldout: n=2 450.6s tensor_sha256=ef9cdda8c304d162
+bf16 msd-spleen.sample: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 msd-spleen.gate: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 msd-spleen.heldout: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 isles2022.gate: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 isles2022.heldout: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 spider.gate: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+bf16 spider.heldout: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+wrote eval/v2/reference_manifest.v2.json

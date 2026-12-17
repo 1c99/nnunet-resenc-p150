@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "nnunet-resenc-p150",
- "recorded_at": "2026-12-15T00:52:24Z",
+ "recorded_at": "2026-12-17T05:16:42Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "9ea412d7bb528e4127e33535808ae05a86f9608727c948453e9a259b67e0dfd4",
+ "code_sha256": "d4b2136481fd57fe4574ed1b4dff0bb3eb2d4c6581e0d47dc26eeb93670e1bcd",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",
