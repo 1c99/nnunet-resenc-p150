@@ -36,9 +36,10 @@ Data
   code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz is case spleen_10 of the Medical Segmentation Decathlon
   Task09_Spleen (data provider: Memorial Sloan Kettering Cancer Center; Antonelli et al., "The Medical Segmentation
   Decathlon", Nature Communications 13, 4128, 2022), cropped around the spleen, CC-BY-SA-4.0
-  (https://creativecommons.org/licenses/by-sa/4.0/). msd_spleen_10_crop.reference.seg.nii.gz is the fp32 CPU label
-  map of official nnU-Net v2 inference on it, and the renders in media/ show the same sample; both carry
-  CC-BY-SA-4.0. Sources and checksums: code/tt_nnunet_resenc/samples/README.md and media/ATTRIBUTION.md.
+  (https://creativecommons.org/licenses/by-sa/4.0/). The renders in media/ show the same sample and carry
+  CC-BY-SA-4.0. Its fp32 CPU label map from official nnU-Net v2 inference (msd_spleen_10_crop.reference.seg.nii.gz,
+  CC-BY-SA-4.0) is kept in the development repository only; the public release and the Hugging Face package do
+  not ship it. Sources and checksums: code/tt_nnunet_resenc/samples/README.md and media/ATTRIBUTION.md.
   The evaluation volumes (MSD Task09, ISLES 2022, SPIDER) are not redistributed; code/scripts/fetch_samples.sh
   downloads them. ISLES 2022 (Zenodo 7153326) is CC-BY-4.0, and its data usage policy forbids redistribution
   without the ISLES'22 team's written agreement and asks for the citation Hernandez Petzsche et al. 2022.

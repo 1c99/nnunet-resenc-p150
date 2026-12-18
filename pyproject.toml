@@ -1,6 +1,6 @@
 [project]
 name = "tt-nnunet-resenc"
-version = "0.2.1"
+version = "0.2.2"
 description = "Public nnU-Net v2 ResEnc segmentation checkpoints on one Tenstorrent Blackhole p150 (TTNN), with an fp32 CPU reference backend"
 readme = "PYTHON.md"
 requires-python = ">=3.10"

@@ -6,6 +6,24 @@ All notable changes to nnunet-resenc-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-18
+
+### Changed
+
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+  reference environment and tt-metal `18b718f8` do.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub on 2026-12-18
+  (`gr00t-h-p150`, `cosmos-h-dreams-p150`, `rad-dino-p150`, `midnight-p150` and `totalsegmentator-p150`) and no
+  unpublished one (those entries were 404 links).
+- NOTICE and the card's licensing notes said the sample's reference label map
+  (`msd_spleen_10_crop.reference.seg.nii.gz`) ships next to it; it is in the development repository only, not in the
+  public release or the Hugging Face package.
+- `code/tt_nnunet_resenc/samples/README.md`: the table lists only the shipped sample, with its sha256; the reference
+  label map and `sample.reference.json` are in the development repository only, and the README says so.
+
 ## [0.2.1] - 2026-12-17
 
 ### Removed
