@@ -91,24 +91,32 @@ def controls():
     return "\n".join(out)
 
 
+CONV3D_BLOCKS = "conv3d_blocks"   # speed/ subfolder: runs with tt-med-common 0.4.1's conv3d output blocks
+
+
 def speed():
-    rows = ["| variant, case (tiles of size) | profile | tile I/O | trace | device forward per tile | tile call | whole call: network | whole call: total |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for p in sorted((ROOT / P150 / "speed").glob("*.json")):
+    rows = ["| variant, case (tiles of size) | profile | tile I/O | trace | conv3d blocks | device forward per tile | tile call | whole call: network | whole call: total |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    sp = ROOT / P150 / "speed"
+    for p in sorted(sp.glob("*.json")) + sorted(sp.glob(f"{CONV3D_BLOCKS}/*.json")):
         d = json.loads(p.read_text())
         rel = str(p.relative_to(ROOT))
         ms = lambda k, sub: cite(d[k][sub]["p50"] if sub else d[k]["p50"], ".0f", rel, f"{k}{'.' + sub if sub else ''}.p50") + " ms"  # noqa: E731
         case = ", ".join(i.replace(".nii.gz", "").replace("sub-", "").replace("_ses-0001", "") for i in d["images"])
         rows.append(f"| `{d['variant']}`, {case} ({d['n_tiles']} of {' x '.join(map(str, d['patch_size']))}) | "
                     f"{d['profile']} | {d.get('tile_io', 'host')} | {'on' if d['trace'] == '1' else 'off'} | "
+                    f"{'256 / 512 voxels (2026-12-19)' if p.parent.name == CONV3D_BLOCKS else '64 voxels'} | "
                     f"{ms('tile_device_ms', None)} | {ms('tile_call_ms', None)} | {ms('volume_ms', 'network')} | "
                     f"{ms('volume_ms', 'call')} |")
-    rows += ["", "| served `POST /predict`, `msd-spleen` | profile | client round trip | server total |", "| --- | --- | --- | --- |"]
-    for p in sorted((ROOT / P150 / "server").glob("*.served.*.json")):
+    rows += ["", "| served `POST /predict`, `msd-spleen` | profile | conv3d blocks | client round trip | server total |",
+             "| --- | --- | --- | --- | --- |"]
+    sv = ROOT / P150 / "server"
+    for p in sorted(sv.glob("*.served.*.json")) + sorted(sv.glob(f"{CONV3D_BLOCKS}/*.served.*.json")):
         d = json.loads(p.read_text())
         rel = str(p.relative_to(ROOT))
         case = ", ".join(i.replace(".nii.gz", "") for i in d["images"])
         rows.append(f"| {case} ({d['n_tiles']} tiles) | {d['profile']} | "
+                    f"{'256 / 512 voxels (2026-12-19)' if p.parent.name == CONV3D_BLOCKS else '64 voxels'} | "
                     f"{cite(d['client_rtt_ms']['p50'], '.0f', rel, 'client_rtt_ms.p50')} ms | "
                     f"{cite(d['server_timing_ms']['total']['p50'], '.0f', rel, 'server_timing_ms.total.p50')} ms |")
     return "\n".join(rows)

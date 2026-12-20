@@ -8,7 +8,7 @@ compared with its fp32 CPU golden (eval/make_goldens.py, official nnU-Net v2 inf
 
 Controls (tt_nnunet_resenc.e2e.install_control): kernel_flip, kernel_flip_all, tile_offset. Writes
 packaging/evidence/p150/e2e/<variant>.<split>.<profile>[.<control>][.device_io].json (tt; `.device_io` when the tile
-crossed PCIe through tt/tile_io.py) or packaging/evidence/cpu/e2e/<variant>.<split>.cpu_fp32.json.
+crossed PCIe through the engine's tile_io.py) or packaging/evidence/cpu/e2e/<variant>.<split>.cpu_fp32.json.
 """
 import argparse
 import json

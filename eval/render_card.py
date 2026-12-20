@@ -85,6 +85,9 @@ def speed_notes():
     acc_d = json.loads((sp / "msd-spleen.spleen_17.accurate.device_io.json").read_text())
     tr_h = json.loads((sp / "msd-spleen.spleen_17.accurate.trace.json").read_text())
     spider = json.loads((sp / "spider.SPIDER_1_t2.accurate.device_io.json").read_text())
+    blk = f"{ct.CONV3D_BLOCKS}/"
+    acc_b = json.loads((sp / blk / "msd-spleen.spleen_17.accurate.device_io.json").read_text())
+    fast_b = json.loads((sp / blk / "msd-spleen.spleen_17.fast.device_io.json").read_text())
     c = lambda d, n, k, sub=None: ct.cite(d[k][sub]["p50"] if sub else d[k]["p50"], ".0f", rel(n), f"{k}{'.' + sub if sub else ''}.p50")  # noqa: E731
     return (f"The device forward of one 80 x 256 x 256 `msd-spleen` tile takes "
             f"{c(acc_h, 'msd-spleen.spleen_17.accurate.json', 'tile_device_ms')} ms in `accurate` and "
@@ -108,7 +111,14 @@ def speed_notes():
             f"for SPIDER_1_t2). Trace replay of the tile forward (host tile I/O) did not make the tile call faster "
             f"({c(tr_h, 'msd-spleen.spleen_17.accurate.trace.json', 'tile_call_ms')} ms traced against "
             f"{c(acc_h, 'msd-spleen.spleen_17.accurate.json', 'tile_call_ms')} ms op by op) and gave the same label maps "
-            f"on the `msd-spleen` gate cases in both profiles (`{ct.P150}/trace_equal.json`), so it stays off.")
+            f"on the `msd-spleen` gate cases in both profiles (`{ct.P150}/trace_equal.json`), so it stays off. "
+            f"tt-med-common 0.4.1 (2026-12-19) picks conv3d output blocks from a p150a sweep of every conv of this "
+            f"network (256 or 512 voxels a block instead of 64; channel blocks, so the reduction order, unchanged): the "
+            f"tile forward falls to {c(acc_b, blk + 'msd-spleen.spleen_17.accurate.device_io.json', 'tile_device_ms')} ms "
+            f"in `accurate` and {c(fast_b, blk + 'msd-spleen.spleen_17.fast.device_io.json', 'tile_device_ms')} ms in "
+            f"`fast`, and every device output is bit-identical (`{ct.P150}/bitcheck/conv3d_blocks_diff.txt`). Niced CPU "
+            f"jobs of other sessions ran beside that run (`{ct.P150}/conv3d_blocks/card_run.log` has the load), so its "
+            f"whole-call times, which the host bounds, are not comparable with the rows above.")
 
 
 def main():

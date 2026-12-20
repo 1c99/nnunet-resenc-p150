@@ -1,5 +1,5 @@
 """TTNN backend: one P150 per process, opened and closed here for every path (API, server, tests, scripts).
-The engine modules next to this file are vendored from totalsegmentator-p150 (ENGINE_SOURCE.json)."""
+The engine is tt-med-common's `unet` package, vendored under `tt_nnunet_resenc._vendor` (tools/vendor.py there)."""
 import atexit
 import logging
 import os
@@ -87,8 +87,8 @@ def close_device(force: bool = False) -> None:
         return
     import sys
     import ttnn
-    if "tt_nnunet_resenc.tt.trace" in sys.modules:
-        sys.modules["tt_nnunet_resenc.tt.trace"].release()
+    if "tt_nnunet_resenc._vendor.tt_med_common.unet.trace" in sys.modules:
+        sys.modules["tt_nnunet_resenc._vendor.tt_med_common.unet.trace"].release()
     dev, _DEVICE, _REFS = _DEVICE, None, 0
     ttnn.close_device(dev)
 

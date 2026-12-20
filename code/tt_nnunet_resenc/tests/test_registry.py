@@ -4,7 +4,7 @@ import pytest
 import torch
 
 from tt_nnunet_resenc.variants import plans_files
-from tt_nnunet_resenc.tt.arch import build_torch, pad_channels, parse_block
+from tt_nnunet_resenc._vendor.tt_med_common.unet.arch import build_torch, pad_channels, parse_block
 from tt_nnunet_resenc.variants import load_registry
 from tt_nnunet_resenc.weights import sha256_file
 

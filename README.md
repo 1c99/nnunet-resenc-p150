@@ -21,12 +21,12 @@ Three public nnU-Net v2 Residual Encoder 3D segmentation checkpoints running on 
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
-| `msd-spleen` tile forward on the device, 80 x 256 x 256 (p50, N=10) | 527.0 | 535.2 | ms |
-| `msd-spleen` tile call with upload and read-back (p50, N=10) | 572.5 | 580.6 | ms |
-| Python call, spleen_17 CT, 27 tiles (p50, N=3) | 21397 | 21611 | ms |
-| Served `POST /predict`, spleen_17 CT, client wall (p50, N=3) | 21625 | 21827 | ms |
+| `msd-spleen` tile forward on the device, 80 x 256 x 256 (p50, N=10) | 447.0 | 457.8 | ms |
+| `msd-spleen` tile call with upload and read-back (p50, N=10) | 496.2 | 508.0 | ms |
+| Python call, spleen_17 CT, 27 tiles, 64-voxel conv3d blocks (2026-12-10; p50, N=3) | 21397 | 21611 | ms |
+| Served `POST /predict`, spleen_17 CT, client wall, 64-voxel conv3d blocks (2026-12-10; p50, N=3) | 21625 | 21827 | ms |
 
-Source: [`server/accurate.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.spleen_17.json), [`server/fast.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.spleen_17.json), [`speed/msd-spleen.spleen_17.accurate.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json), [`speed/msd-spleen.spleen_17.fast.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.device_io.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+Source: [`server/accurate.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.spleen_17.json), [`server/fast.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.spleen_17.json), [`speed/conv3d_blocks/msd-spleen.spleen_17.accurate.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/msd-spleen.spleen_17.accurate.device_io.json), [`speed/conv3d_blocks/msd-spleen.spleen_17.fast.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/msd-spleen.spleen_17.fast.device_io.json), [`speed/msd-spleen.spleen_17.accurate.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json), [`speed/msd-spleen.spleen_17.fast.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.device_io.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
 Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 

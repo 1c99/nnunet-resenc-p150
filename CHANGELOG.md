@@ -6,6 +6,31 @@ All notable changes to nnunet-resenc-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-20
+
+### Changed
+
+- `packaging/ci/suite.yaml` and `packaging/ci/bench_baseline.json`: the regression baseline of the Python call is the
+  2026-12-19 record of this code (`speed/conv3d_blocks/`).
+- The TTNN engine, `tile_io` and the fused InstanceNorm now come from tt-med-common 0.4.1 (vendored under
+  `code/tt_nnunet_resenc/_vendor/`); `tt/network.py` and `tt/profiles.py` keep the `NNUNET_RESENC_*` switches. The
+  sha256 of every device output of both profiles is the same before and after on the p150a (`tools/bitcheck.py` of
+  tt-med-common, recorded on the change before its commit; the records are in the development repository).
+- conv3d output blocks from a p150a sweep (tt-med-common 0.4.1): 256 or 512 voxels a block, 1 x 8 x 32 for the 1 x 3 x
+  3 convs, instead of 64; channel blocks unchanged. The sha256 of every device output is unchanged (recorded the same
+  way); the `msd-spleen` tile forward falls from 527.0 to 447.0 ms (`fast`) and 535.0 to 457.8 ms (`accurate`).
+- The README speed table, the model card and `docs/PERFORMANCE.md` read the 2026-12-19 tile measurements of this code
+  (`speed/conv3d_blocks/`, `conv3d_blocks/ab/`); the whole-call and served rows stay those of 2026-12-10, labelled
+  with their date.
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+  environment and tt-metal `18b718f8`, instead of the newest wheels.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub (`gr00t-h-p150`,
+  `cosmos-h-dreams-p150`, `rad-dino-p150`, `midnight-p150`, `totalsegmentator-p150` and `fast-foundationstereo-p150`)
+  and no unpublished one.
+
 ## [0.2.2] - 2026-12-18
 
 ### Changed

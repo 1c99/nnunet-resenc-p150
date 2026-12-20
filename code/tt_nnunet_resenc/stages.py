@@ -10,7 +10,7 @@ import torch
 
 from tt_nnunet_resenc.host.sliding_window import plan_tiles
 from tt_nnunet_resenc.reference.model import Bundle
-from tt_nnunet_resenc.tt.compare import metrics
+from tt_nnunet_resenc._vendor.tt_med_common.unet.compare import metrics
 
 
 def preprocess(files: Sequence[str], bundle: Bundle) -> torch.Tensor:

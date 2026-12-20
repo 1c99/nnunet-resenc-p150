@@ -1,4 +1,4 @@
-"""tt/tile_io.forward with a fake ttnn: device buffers are freed when the network forward or the read-back raises."""
+"""The engine's tile_io.forward (tt_med_common.unet, vendored) with a fake ttnn: device buffers are freed when the network forward or the read-back raises."""
 import importlib
 import sys
 import types
@@ -7,8 +7,8 @@ from unittest import mock
 import pytest
 import torch
 
-ENGINE = ("tt_nnunet_resenc.tt.tile_io", "tt_nnunet_resenc.tt.trace", "tt_nnunet_resenc.tt.ops",
-          "tt_nnunet_resenc.tt.fused_norm", "tt_nnunet_resenc.tt.layout")
+V = "tt_nnunet_resenc._vendor.tt_med_common"
+ENGINE = (f"{V}.unet.tile_io", f"{V}.unet.trace", f"{V}.unet.ops", f"{V}.fused_norm", f"{V}.unet.layout")
 
 
 class FakeTtnn(types.ModuleType):
@@ -27,8 +27,8 @@ def tile_io(monkeypatch):
     monkeypatch.setitem(sys.modules, "ttnn", fake)
     saved = {m: sys.modules.pop(m) for m in ENGINE if m in sys.modules}
     try:
-        mod = importlib.import_module("tt_nnunet_resenc.tt.tile_io")
-        monkeypatch.setattr(importlib.import_module("tt_nnunet_resenc.tt.trace"), "release", lambda: None)
+        mod = importlib.import_module("tt_nnunet_resenc._vendor.tt_med_common.unet.tile_io")
+        monkeypatch.setattr(importlib.import_module("tt_nnunet_resenc._vendor.tt_med_common.unet.trace"), "release", lambda: None)
         yield mod, fake
     finally:
         for m in ENGINE:

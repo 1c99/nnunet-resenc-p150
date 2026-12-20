@@ -12,58 +12,6 @@
   ]
  ],
  "files": {
-  "tt/arch.py": {
-   "source_sha256": "78556bc63bbe0d5bd3db92440fb30437a4a903f9f6e8f12672729486f776857e",
-   "sha256": "78556bc63bbe0d5bd3db92440fb30437a4a903f9f6e8f12672729486f776857e"
-  },
-  "tt/blocking.py": {
-   "source_sha256": "dd7bc1f6a3098e2482ac57e2e28babc5da4628f17c66e0dc73532ad4bcab766f",
-   "sha256": "8bf79fd16592845ae11b2daf28cf476d3514b61945050fabff46e3cf0a8c4ead"
-  },
-  "tt/compare.py": {
-   "source_sha256": "95c8f5cf9b84a6e1dd3a3d539f823e53aed4d7fa366418d0fa678b1a852154cd",
-   "sha256": "95c8f5cf9b84a6e1dd3a3d539f823e53aed4d7fa366418d0fa678b1a852154cd"
-  },
-  "tt/fused_norm.py": {
-   "source_sha256": "3694e2a6ce861c41a780627e5e170b1d3ee53e13eba1047032d3623e2789eaba",
-   "sha256": "a4bafd2e40a5b3dd6b1d9509b4ef493e1902153afd2b4528fb94837684b89edc"
-  },
-  "tt/layout.py": {
-   "source_sha256": "fb0b8d2c6c259148e3af2fef99fa76ce74008e2756c5faa738ee802279f3553c",
-   "sha256": "fb0b8d2c6c259148e3af2fef99fa76ce74008e2756c5faa738ee802279f3553c"
-  },
-  "tt/network.py": {
-   "source_sha256": "3a387338e248ccde0065928a88a8b25a65d1aa72374a7fa5720d299a0db9058a",
-   "sha256": "7dfb51021e0691d92ead174fa294725265ce41dae0371c7bd8d864c714cb431e"
-  },
-  "tt/norm_split.py": {
-   "source_sha256": "ac0a00043931720cc043717dd914314be0d8ababe14524f204d6bd5b19fe3a64",
-   "sha256": "ac0a00043931720cc043717dd914314be0d8ababe14524f204d6bd5b19fe3a64"
-  },
-  "tt/ops.py": {
-   "source_sha256": "dca8bcc70aeed0e04f3c8ae575e145cfd78e6eb071e96ec8fef8cecf484fd0e0",
-   "sha256": "03104e6016f8e0b232a42cbb3a9ac585c85ed9be9e4660c6e6b951616e53a5e1"
-  },
-  "tt/profiles.py": {
-   "source_sha256": "c7c916cbe37aff7b3a48d031118c54ca88a251471ab492c370b4c9ee2f106b60",
-   "sha256": "d36397f31e141357aa48b7e3a825cf0ce99ae0b8eaf7586b1a332e4099bd8bb0"
-  },
-  "tt/trace.py": {
-   "source_sha256": "802fcc24cff2f1666eebd4e439b055e78e7eb40e34e66595d70dfbeb29ed6cc7",
-   "sha256": "423d46a534ae98fb9b2d5561a277ed86e9fe219c741749a570bcd79a42561c55"
-  },
-  "tt/kernels/norm_compute.cpp": {
-   "source_sha256": "f9ebfb8fb225f4d128c201ca837985e79ba2074584018b4d555d611e6e1d9f4e",
-   "sha256": "f9ebfb8fb225f4d128c201ca837985e79ba2074584018b4d555d611e6e1d9f4e"
-  },
-  "tt/kernels/norm_reader.cpp": {
-   "source_sha256": "5be53e784786a28300352ba9301ded8c5fd4a52d130acb01aeac1962fae6eb4d",
-   "sha256": "5be53e784786a28300352ba9301ded8c5fd4a52d130acb01aeac1962fae6eb4d"
-  },
-  "tt/kernels/norm_writer.cpp": {
-   "source_sha256": "c1245bfe2d18a2a361df0349a794547b829b485c5471313a103867ded30aad6b",
-   "sha256": "c1245bfe2d18a2a361df0349a794547b829b485c5471313a103867ded30aad6b"
-  },
   "host/sliding_window.py": {
    "source_sha256": "9e68edfb772e975ccb4fe19e1e3fcd9418cbd4fbf0e8d862d9d3690fb9791271",
    "sha256": "8c5fba9f063cb4f7bea4c4de0f4bfbd741c302419f9fff234025c8ca742d9fca"

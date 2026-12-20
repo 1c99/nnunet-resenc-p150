@@ -181,12 +181,12 @@ card:
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/nnunet-resenc-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
-    - `msd-spleen` tile forward on the device, 80 x 256 x 256 (p50, N=10): 527.0 ms (`fast`), 535.2 ms (`accurate`)
-    - `msd-spleen` tile call with upload and read-back (p50, N=10): 572.5 ms (`fast`), 580.6 ms (`accurate`)
-    - Python call, spleen_17 CT, 27 tiles (p50, N=3): 21397 ms (`fast`), 21611 ms (`accurate`)
-    - Served `POST /predict`, spleen_17 CT, client wall (p50, N=3): 21625 ms (`fast`), 21827 ms (`accurate`)
+    - `msd-spleen` tile forward on the device, 80 x 256 x 256 (p50, N=10): 447.0 ms (`fast`), 457.8 ms (`accurate`)
+    - `msd-spleen` tile call with upload and read-back (p50, N=10): 496.2 ms (`fast`), 508.0 ms (`accurate`)
+    - Python call, spleen_17 CT, 27 tiles, 64-voxel conv3d blocks (2026-12-10; p50, N=3): 21397 ms (`fast`), 21611 ms (`accurate`)
+    - Served `POST /predict`, spleen_17 CT, client wall, 64-voxel conv3d blocks (2026-12-10; p50, N=3): 21625 ms (`fast`), 21827 ms (`accurate`)
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. Every checkpoint is `fold_all`, trained on all labelled cases of its dataset, so no labelled case here is unseen by the model.
@@ -197,7 +197,7 @@ card:
   licensing: |
     - The default checkpoint (`msd-spleen`) is CC-BY-SA-4.0, a share-alike licence: anything derived from those weights must be shared under CC-BY-SA-4.0 too. `spider` and `isles2022` are CC-BY-4.0.
     - Weights: unmodified MIC-DKFZ nnU-Net v2 checkpoints, downloaded at serve time from the Hub at pinned commits, not redistributed here; each file is sha256-checked against `code/tt_nnunet_resenc/variants.json`. `msd-spleen`: [MIC-DKFZ/nnUNet_msd-spleen](https://huggingface.co/MIC-DKFZ/nnUNet_msd-spleen) @ `56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e`, CC-BY-SA-4.0. `spider`: [MIC-DKFZ/nnUNet_spider](https://huggingface.co/MIC-DKFZ/nnUNet_spider) @ `866f0d7f5374b6380e45bdbb04aee13126635989`, CC-BY-4.0. `isles2022`: [MIC-DKFZ/nnUNet_isles2022](https://huggingface.co/MIC-DKFZ/nnUNet_isles2022) @ `3f54edfa81d380830a0e50af999bbb2096e69648`, CC-BY-4.0. The checkpoints' `plans.json` and `dataset.json` are also copied in `code/tt_nnunet_resenc/plans/` (same licences, sha256-checked) so the engine's host tests can parse them without the weights.
-    - Upstream code: nnU-Net v2 2.8.1 and dynamic-network-architectures 0.4.4 (Apache-2.0) are installed from PyPI and called for reading, preprocessing, the sliding-window helpers, export and the reference network. The TTNN engine under `code/tt_nnunet_resenc/tt/` and `host/sliding_window.py` are copied from the totalsegmentator-p150 port (Apache-2.0; source commit and sha256 in `tt/ENGINE_SOURCE.json`). `host/sliding_window.py` is a line-for-line port of `predict_sliding_window_return_logits` from [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) 2.8.1 (Apache-2.0, Copyright 2019 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg), with the network call made pluggable.
+    - Upstream code: nnU-Net v2 2.8.1 and dynamic-network-architectures 0.4.4 (Apache-2.0) are installed from PyPI and called for reading, preprocessing, the sliding-window helpers, export and the reference network. The TTNN engine is tt-med-common's `unet` package (from the totalsegmentator-p150 port), vendored under `code/tt_nnunet_resenc/_vendor/` (Apache-2.0; version, commit and sha256 in `tt_med_common.pin.json`), and `host/sliding_window.py` is copied from the totalsegmentator-p150 port (source commit and sha256 in `tt/ENGINE_SOURCE.json`). `host/sliding_window.py` is a line-for-line port of `predict_sliding_window_return_logits` from [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) 2.8.1 (Apache-2.0, Copyright 2019 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg), with the network call made pluggable.
     - Port and serving code (`code/`): Apache-2.0.
     - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
     - Samples: `code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz` is case spleen_10 of the Medical Segmentation Decathlon Task09_Spleen (Memorial Sloan Kettering Cancer Center; Antonelli et al., Nature Communications 2022), cropped around the spleen, CC-BY-SA-4.0; its fp32 CPU label map from official nnU-Net v2 inference (`msd_spleen_10_crop.reference.seg.nii.gz`) is kept in the development repository only and is not part of the public release or the Hugging Face package. Sources and checksums: `code/tt_nnunet_resenc/samples/README.md`. The evaluation volumes (MSD Task09, ISLES 2022, SPIDER) are not redistributed; `code/scripts/fetch_samples.sh` downloads them (ISLES 2022, Zenodo 7153326, is published under CC-BY-4.0; the data usage policy in the LICENSE file of its download adds that the data are not to be redistributed without the ISLES'22 team's written agreement and asks for the dataset citation, Hernandez Petzsche et al. 2022).
@@ -208,6 +208,7 @@ card:
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150 (the same nnU-Net engine).
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: cc-by-sa-4.0
   pipeline_tag: "image-segmentation"

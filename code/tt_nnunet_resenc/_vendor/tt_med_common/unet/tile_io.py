@@ -1,17 +1,18 @@
 """Tile upload and read-back with the channel padding done on the device.
 
-The vendored engine (ops.to_device / ops.to_host) moves every tile through the host at its padded width: the input
+The engine's own path (ops.to_device / ops.to_host) moves every tile through the host at its padded width: the input
 is widened to 32 channels on the host before upload and the logits come back at 32 channels, about 335 MB each way
 for an 80 x 256 x 256 tile, and the host-side conversions of those buffers take about as long as the network itself.
 Here only the real channels cross PCIe: the input goes up as [1, C, D, H, W] bf16 and is zero-padded and permuted to
 the engine's [1, D, H, W, 32] layout on the device; the logits are permuted back to [1, 32, D, H, W] on the device
 and only the first `num_classes` channels are read. Both directions are pure data movement after the same fp32 to
-bf16 rounding (round to nearest even) as the engine path, so the logits are bit-identical (test_tile_io_device.py).
+bf16 rounding (round to nearest even) as the engine path, so the logits are bit-identical (the ports'
+test_tile_io_device.py and tools/bitcheck.py).
 """
 import torch
 import ttnn
 
-from tt_nnunet_resenc.tt.ops import pad_to
+from .ops import pad_to
 
 
 def upload(x_ncdhw: torch.Tensor, device):
@@ -43,7 +44,7 @@ def download(logits, num_classes: int) -> torch.Tensor:
 
 def forward(net, x: torch.Tensor) -> torch.Tensor:
     """net's tile forward (host fp32 [1, C, D, H, W] in, fp32 logits out) through upload / download. 3D only."""
-    from tt_nnunet_resenc.tt import trace
+    from . import trace
     trace.release()
     x_dev = upload(x, net.device)
     try:

@@ -38,7 +38,7 @@ class Bundle:
 
     @property
     def block(self) -> dict:
-        """The engine's architecture block (tt/arch.py)."""
+        """The engine's architecture block (tt_med_common.unet.arch)."""
         cm = self.configuration_manager
         return {"network_class_name": cm.network_arch_class_name, "arch_kwargs": cm.network_arch_init_kwargs,
                 "_kw_requires_import": list(cm.network_arch_init_kwargs_req_import)}

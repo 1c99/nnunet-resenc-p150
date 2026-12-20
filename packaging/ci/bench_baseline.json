@@ -6,26 +6,18 @@
  "source": "committed p150a evidence; AICLK was not recorded in those runs",
  "metrics": {
   "spleen17_accurate/whole_call_p50": {
-   "value": 21610.852,
+   "value": 21221.276,
    "unit": "ms",
    "better": "lower",
    "n": 3,
-   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json",
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/msd-spleen.spleen_17.accurate.device_io.json",
    "path": [
     "volume_ms",
     "call",
     "p50"
    ],
    "aiclk_mhz": null,
-   "aa_noise": {
-    "spread": 0.0007,
-    "values": [
-     21452.877,
-     21467.172
-    ],
-    "recorded": "2026-12-15",
-    "aiclk_mhz_max": 1350
-   }
+   "aa_noise": null
   }
  }
 }

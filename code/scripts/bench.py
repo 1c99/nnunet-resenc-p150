@@ -66,7 +66,7 @@ def main():
             model._runtimes[variant] = (bundle, lambda t: zeros.clone())
         elif backend == "tt":
             import ttnn
-            from tt_nnunet_resenc.tt import ops
+            from tt_nnunet_resenc._vendor.tt_med_common.unet import ops
             net = forward.net
             for _ in range(2):
                 forward(x)
@@ -76,7 +76,7 @@ def main():
                 forward(x)
                 calls.append((time.perf_counter() - t0) * 1e3)
             report["tile_call_ms"] = stats(calls)
-            from tt_nnunet_resenc.tt import trace
+            from tt_nnunet_resenc._vendor.tt_med_common.unet import trace
             trace.release()
             xd = ops.to_device(x, net.device)
             dev = []

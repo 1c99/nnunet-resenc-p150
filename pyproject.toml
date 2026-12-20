@@ -1,6 +1,6 @@
 [project]
 name = "tt-nnunet-resenc"
-version = "0.2.2"
+version = "0.2.3"
 description = "Public nnU-Net v2 ResEnc segmentation checkpoints on one Tenstorrent Blackhole p150 (TTNN), with an fp32 CPU reference backend"
 readme = "PYTHON.md"
 requires-python = ">=3.10"
@@ -29,7 +29,7 @@ where = ["code"]
 include = ["tt_nnunet_resenc*"]
 
 [tool.setuptools.package-data]
-tt_nnunet_resenc = ["*.json", "plans/*.json", "samples/*", "tests/*.json", "tt/*.json", "tt/kernels/*.cpp"]
+tt_nnunet_resenc = ["*.json", "plans/*.json", "samples/*", "tests/*.json", "tt/*.json", "_vendor/*.json", "_vendor/tt_med_common/kernels/*.cpp"]
 
 [tool.ruff]
 line-length = 120

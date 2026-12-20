@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vendor the generic nnU-Net TTNN engine from a totalsegmentator-p150 checkout at one commit.
+"""Vendor the host sliding window and the reference decompositions from a totalsegmentator-p150 checkout at one commit.
 
     python tools/sync_engine.py --src ../totalsegmentator-p150 --rev <commit>
 
@@ -17,12 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "code" / "tt_nnunet_resenc"
 SRC_PKG = "code/tt_totalseg"
-FILES = [
-    "tt/arch.py", "tt/blocking.py", "tt/compare.py", "tt/fused_norm.py", "tt/layout.py", "tt/network.py",
-    "tt/norm_split.py", "tt/ops.py", "tt/profiles.py", "tt/trace.py",
-    "tt/kernels/norm_compute.cpp", "tt/kernels/norm_reader.cpp", "tt/kernels/norm_writer.cpp",
-    "host/sliding_window.py", "reference/decompositions.py",
-]
+FILES = ["host/sliding_window.py", "reference/decompositions.py"]   # the TTNN engine itself is tt-med-common's `unet`
 SUBSTITUTIONS = [("tt_totalseg", "tt_nnunet_resenc"), ("TT_TOTALSEG_", "NNUNET_RESENC_")]
 
 
