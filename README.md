@@ -28,7 +28,7 @@ Three public nnU-Net v2 Residual Encoder 3D segmentation checkpoints running on 
 
 Source: [`server/accurate.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.spleen_17.json), [`server/fast.served.spleen_17.json`](packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.spleen_17.json), [`speed/conv3d_blocks/msd-spleen.spleen_17.accurate.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/msd-spleen.spleen_17.accurate.device_io.json), [`speed/conv3d_blocks/msd-spleen.spleen_17.fast.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/msd-spleen.spleen_17.fast.device_io.json), [`speed/msd-spleen.spleen_17.accurate.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json), [`speed/msd-spleen.spleen_17.fast.device_io.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.device_io.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
+Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -72,7 +72,7 @@ The p150a computes in lower precision than an fp32 CPU, so its answer differs a 
 | `accurate` | 14 | 0 | 0 | 14 | 0 | 0 |
 | `fast` | 14 | 0 | 0 | 14 | 0 | 0 |
 
-Port verdict: **NO-DATA** (no row could be scored). Scored on 2026-12-16 on the WAVEFIVE p150a, code at `e0f04b3`.
+Port verdict: **NO-DATA** (no row could be scored). Scored on 2026-12-16 on the test PC's p150a, code at `e0f04b3`.
 
 Rows that did not pass:
 
