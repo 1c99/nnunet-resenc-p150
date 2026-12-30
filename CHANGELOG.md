@@ -6,6 +6,24 @@ All notable changes to nnunet-resenc-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-31
+
+### Fixed
+
+- `SERVING.md`: the run commands use `server/client.py`; `server/smoke_test.py` needs a reference file the release does
+  not ship. The host tile I/O ratio is about 1.5x (it said 1.8x), from the 2026-12-10 speed files.
+- `docs/PERFORMANCE.md`: it pointed to logs that are not shipped; the served rows name `eval/served_bench.py`; the host
+  tile I/O, `spider` and `isles2022` rows carry their date; it says that `bench.py` needs an unshipped file.
+- `docs/ACCURACY.md`: the reproduce commands need a file the release does not ship.
+- `NOTICE`: `isles2022` is ResEnc M (it said all checkpoints are ResEnc L), and the TTNN engine is in the vendored
+  tt-med-common.
+- `README.md`: the serve command needs `NNUNET_RESENC_BACKEND=cpu_fp32` on a CPU; the sample's reference label map is
+  not shipped.
+- `README.md` and `docs/ACCURACY.md` said the model also ran in bf16 on the CPU. For this network that run fails, which
+  is why every row is NO-DATA. No row or verdict changed.
+
+### Also in this release (on main, not released before)
+
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 

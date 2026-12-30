@@ -30,12 +30,15 @@ from the Hub at their pinned revisions (or set `NNUNET_RESENC_WEIGHTS_DIR`):
 pip install -e ".[server,test]"
 NNUNET_RESENC_BACKEND=cpu_fp32 PYTHONPATH=code \
   python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_nnunet_resenc.server.app:app &
-S=$!; python code/tt_nnunet_resenc/server/smoke_test.py --url http://127.0.0.1:20000 --wait 600 --pid $S \
-  --expect-backend cpu_fp32 --out smoke.json; R=$?; kill -INT $S; wait $S; echo exit=$R
+S=$!
+until curl -s http://127.0.0.1:20000/health | grep -q '"status":"ok"'; do kill -0 $S || break; sleep 2; done
+python code/tt_nnunet_resenc/server/client.py code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz \
+  --url http://127.0.0.1:20000 --save-seg seg.nii.gz; R=$?; kill -INT $S; wait $S; echo exit=$R
 ```
 
-The smoke test prints one `PASS` or `FAIL` line. With `cpu_fp32` the label map of the shipped sample must equal its
-stored fp32 reference exactly.
+The client prints the response without the label map (`status` 200, `voxel_counts`, `n_tiles`) and writes the label
+map to `seg.nii.gz`. It does not compare it with a reference. `server/smoke_test.py` does, against
+`samples/sample.reference.json`, which this release does not ship: here it stops with `FileNotFoundError`.
 
 ### p150
 
@@ -45,8 +48,10 @@ The stock tt-metal tree does not open a p150 with Ethernet dispatch, so set `TT_
 pip install -e ".[server,test]"                      # in the tt-metal python_env at 18b718f8
 export TT_DISPATCH_CORE_TYPE=worker NNUNET_RESENC_WEIGHTS_DIR=<weights root>
 python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_nnunet_resenc.server.app:app &
-S=$!; python code/tt_nnunet_resenc/server/smoke_test.py --url http://127.0.0.1:20000 --wait 3600 --pid $S \
-  --expect-backend tt --profile accurate; R=$?; kill -TERM $S; wait $S; exit $R
+S=$!
+until curl -s http://127.0.0.1:20000/health | grep -q '"status":"ok"'; do kill -0 $S || break; sleep 2; done
+python code/tt_nnunet_resenc/server/client.py code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz \
+  --url http://127.0.0.1:20000 --save-seg seg.nii.gz; R=$?; kill -TERM $S; wait $S; echo exit=$R
 ```
 
 Boot log landmarks: `Loading weights` -> `Opening device` -> `Warming up: <variant>` -> `Warmup complete` -> uvicorn
@@ -62,7 +67,8 @@ python -c "from tt_kernel.container_manifest import load_container_manifest as L
 # build (requires amd64 + Docker; not run)
 tt-model package --container tt-model.yaml --out <build-dir>
 
-# serve + smoke + stop, once per serve profile (requires amd64 + Docker + p150; not run)
+# serve + smoke + stop, once per serve profile (requires amd64 + Docker + p150; not run). It runs smoke_test.py,
+# so it also needs the reference file that this release does not ship.
 bash code/scripts/container_smoke.sh <build-dir>/nnunet-resenc-p150 --profile accurate
 bash code/scripts/container_smoke.sh <build-dir>/nnunet-resenc-p150 --profile fast
 
@@ -117,7 +123,7 @@ The input limits are read on every request; the rest at start-up.
 | `NNUNET_RESENC_WARMUP` | `1` | `0` skips the warm-up tiles |
 | `NNUNET_RESENC_WEIGHTS_DIR` | unset | local weights root (`<root>/<repo name>/<model folder>/...`); no Hub access |
 | `NNUNET_RESENC_FUSED_NORM` | `1` | `1` fused InstanceNorm kernel, `0` the TTNN composite |
-| `NNUNET_RESENC_TILE_IO` | `device` | `device`: a tile crosses PCIe at its real channel count and is padded and re-laid out on the device; `host`: the engine's path, padded to 32 channels on the host (bit-identical label maps, about 1.8x slower per tile on the p150a) |
+| `NNUNET_RESENC_TILE_IO` | `device` | `device`: a tile crosses PCIe at its real channel count and is padded and re-laid out on the device; `host`: the engine's path, padded to 32 channels on the host (bit-identical label maps; about 1.5x slower per tile call on the p150a, 2026-12-10, 64-voxel conv3d blocks, [docs/PERFORMANCE.md](https://github.com/1c99/nnunet-resenc-p150/blob/main/docs/PERFORMANCE.md)) |
 | `NNUNET_RESENC_TRACE` | `0` | `1` captures the tile forward once per network and replays it (`host` tile I/O only) |
 | `NNUNET_RESENC_TRACE_REGION_MB` | `256` | trace region reserved at device open |
 | `NNUNET_RESENC_MAX_BODY_MB` | `1024` | request body limit (413) |

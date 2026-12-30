@@ -5,7 +5,7 @@ Each cell is read from the evidence file named under its table.
 
 Warm: median of 10 tile calls (20 for `isles2022`) and of 3 whole calls (5 for `isles2022`) after one
 warm-up call. Tile I/O on the device, the default, unless stated. The evidence records p50 and p99; it does
-not record a p90. The card was shared with other jobs (`speed/host_load.txt`).
+not record a p90. The card was shared with other jobs (the host load log is not in this release).
 
 ## conv3d output blocks from a p150a sweep (tt-med-common 0.4.1, 2026-12-19)
 
@@ -37,7 +37,7 @@ Source: [`conv3d_blocks/ab/nn.new.accurate.json`](../packaging/evidence/p150/wav
 
 Source: [`server/accurate.served.spleen_17.json`](../packaging/evidence/p150/wavefive-r7-9700x/server/accurate.served.spleen_17.json), [`server/fast.served.spleen_17.json`](../packaging/evidence/p150/wavefive-r7-9700x/server/fast.served.spleen_17.json), [`speed/msd-spleen.spleen_17.accurate.device_io.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.device_io.json), [`speed/msd-spleen.spleen_17.fast.device_io.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.device_io.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-## `msd-spleen`, tile I/O on the host (`NNUNET_RESENC_TILE_IO=host`), for comparison
+## `msd-spleen`, tile I/O on the host (`NNUNET_RESENC_TILE_IO=host`), for comparison, 64-voxel conv3d blocks (2026-12-10)
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Source: [`server/accurate.served.spleen_17.json`](../packaging/evidence/p150/wav
 
 Source: [`speed/msd-spleen.spleen_17.accurate.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.json), [`speed/msd-spleen.spleen_17.accurate.trace.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.accurate.trace.json), [`speed/msd-spleen.spleen_17.fast.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/msd-spleen.spleen_17.fast.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/nnunet-resenc-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-## Other checkpoints (`accurate` only)
+## Other checkpoints (`accurate` only), 64-voxel conv3d blocks (2026-12-10)
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
@@ -61,6 +61,7 @@ Source: [`speed/isles2022.strokecase0001.accurate.device_io.json`](../packaging/
 
 ## Notes
 
-- `code/scripts/bench.py` measured every row; each `.txt` next to a `.json` is its console log.
+- `code/scripts/bench.py` measured every row except the served `POST /predict` rows, which `eval/served_bench.py` measured against a running server. The console logs are not in this release.
+- In this release `bench.py` stops with `FileNotFoundError`, also with `--images`: it reads `code/tt_nnunet_resenc/samples/sample.reference.json`, which is not shipped.
 - Both profiles keep bf16 activations and bf16 conv3d weights with fp32 accumulation; `fast` runs HiFi2 matmuls, `accurate` (the default) HiFi4. InstanceNorm runs as one fused kernel with fp32 statistics in both profiles (scale and shift held in bf16 on `fast`, fp32 on `accurate`).
 - Tile I/O on the device moves only the real channels across PCIe and pads and re-lays them out on the device. Trace replay of the tile forward stays off: it did not make the tile call faster.

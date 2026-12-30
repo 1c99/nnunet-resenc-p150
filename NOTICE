@@ -8,8 +8,9 @@ Cancer Research Center) or Hugging Face.
 Research use only. Not a medical device. Not for diagnosis or treatment.
 
 Model weights (not included in this repository)
-  Unmodified nnU-Net v2 ResEnc L checkpoints by MIC-DKFZ, downloaded from these repositories at run time and not
-  redistributed here; each file is sha256-checked against code/tt_nnunet_resenc/variants.json.
+  Unmodified nnU-Net v2 ResEnc checkpoints by MIC-DKFZ (msd-spleen and spider: ResEnc L; isles2022: ResEnc M),
+  downloaded from these repositories at run time and not redistributed here; each file is sha256-checked against
+  code/tt_nnunet_resenc/variants.json.
   MIC-DKFZ/nnUNet_msd-spleen, commit 56074c79848f6ae4b3b4fbacea7acb2f7bf5b23e, CC-BY-SA-4.0
     https://huggingface.co/MIC-DKFZ/nnUNet_msd-spleen
     ShareAlike: anything derived from these weights must be shared under CC-BY-SA-4.0.
@@ -27,10 +28,12 @@ Third-party code used or followed
   code/tt_nnunet_resenc/host/sliding_window.py is a line-for-line port of its
   predict_sliding_window_return_logits, with the network call made pluggable.
   dynamic-network-architectures 0.4.4, Apache-2.0, installed from PyPI.
-  The TTNN engine under code/tt_nnunet_resenc/tt/ is copied from the totalsegmentator-p150 port, Apache-2.0
-  (source commit and sha256 in code/tt_nnunet_resenc/tt/ENGINE_SOURCE.json).
+  code/tt_nnunet_resenc/host/sliding_window.py and reference/decompositions.py are copied from the
+  totalsegmentator-p150 port, Apache-2.0 (source commit and sha256 in code/tt_nnunet_resenc/tt/ENGINE_SOURCE.json).
   tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
   tt-med-common (code/tt_nnunet_resenc/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
+  Its unet package is the TTNN engine, which came from the totalsegmentator-p150 port. The tt-med-common version,
+  source commit and file sha256s of the vendored copy are in code/tt_nnunet_resenc/_vendor/tt_med_common.pin.json.
 
 Data
   code/tt_nnunet_resenc/samples/msd_spleen_10_crop.nii.gz is case spleen_10 of the Medical Segmentation Decathlon

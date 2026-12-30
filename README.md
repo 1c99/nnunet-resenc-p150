@@ -55,6 +55,7 @@ print(out.to_dict(include_segmentation=False))
 **Serve.**
 
 ```bash
+# The default backend is tt (a p150a). On a CPU, set NNUNET_RESENC_BACKEND=cpu_fp32 first.
 python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_nnunet_resenc.server.app:app
 ```
 
@@ -65,7 +66,7 @@ More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server
 This check asks one question: does the p150a give the same answer as the same model on a CPU? It does not measure how often the model is right on real cases (clinical or task accuracy).
 
 Accuracy check v2 compares each p150a output with the fp32 output of the same model on a CPU.
-The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the same model also ran in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. A row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
+The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the check also runs the same model in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. For this network the bf16 run fails, so there is no envelope and every row is NO-DATA. By the rule, a row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
 
 | profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -125,6 +126,6 @@ MICCAI (2024).
 
 - **Code licence.** The code in this repository is Apache-2.0 ([LICENSE](LICENSE)); third-party attributions are
   in [NOTICE](NOTICE).
-- **Data.** The sample CT crop, its reference label map and the renders in `media/` are from the Medical Segmentation
-  Decathlon Task09_Spleen and are CC-BY-SA-4.0. The ISLES 2022 and SPIDER evaluation volumes are not shipped. See
+- **Data.** The sample CT crop and the renders in `media/` are from the Medical Segmentation Decathlon Task09_Spleen
+  and are CC-BY-SA-4.0. The crop's reference label map is not shipped. The ISLES 2022 and SPIDER evaluation volumes are not shipped. See
   [NOTICE](NOTICE) and `code/tt_nnunet_resenc/samples/README.md`.

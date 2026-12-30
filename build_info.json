@@ -4,7 +4,7 @@
  "recorded_at": "2026-12-19T06:42:40Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "3a3a4da43dfc232832edacb88b269317885c92b3656effce9c2989d2be0dd85e",
+ "code_sha256": "7e75484f0b85e818213944d65c726b58f2a7efd95b503bdccf9e164077e434b9",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",
